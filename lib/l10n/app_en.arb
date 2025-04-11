@@ -1,0 +1,224 @@
+{
+  "wind": "Wind",
+  "@wind": {
+    "description": "The movement of air in the atmosphere"
+  },
+  "pressure": "Pressure",
+  "@pressure": {
+    "description": "The force exerted by the atmosphere on a surface per unit area"
+  },
+  "pressure_unit": "Pressure Unit",
+  "@pressure_unit": {
+    "description": "Unit of measurement for pressure"
+  },
+  "visibility": "Visibility",
+  "@visibility": {
+    "description": "The distance at which objects can be clearly seen"
+  },
+  "precipitation": "Precipitation",
+  "@precipitation": {
+    "description": "Any form of water, such as rain, snow, or sleet, that falls to the ground from the atmosphere"
+  },
+  "rainfall": "Rainfall",
+  "@rainfall": {
+    "description": "The amount of rainfall in a specific area over a certain period of time"
+  },
+  "wind_gust": "Wind Gust",
+  "@wind_gust": {
+    "description": "A sudden, brief increase in wind speed"
+  },
+  "humidity": "Humidity",
+  "@humidity": {
+    "description": "The amount of water vapor present in the air"
+  },
+  "cloud_cover": "Cloud Cover",
+  "@cloud_cover": {
+    "description": "The extent of the sky covered by clouds"
+  },
+  "uv": "UV",
+  "@uv": {
+    "description": "Ultraviolet (UV) radiation from the sun"
+  },
+  "hourly_forecast": "Hourly Forecast",
+  "@hourly_forecast": {
+    "description": "Weather forecast for every hour"
+  },
+  "hours": "Hours",
+  "@hours": {
+    "description": "The specific time of each hourly forecast"
+  },
+  "daily_forecast": "Daily Forecast",
+  "@daily_forecast": {
+    "description": "Weather forecast for each day"
+  },
+  "days": "Days",
+  "@days": {
+    "description": "The specific day of each daily forecast"
+  },
+  "home": "Home",
+  "@home": {
+    "description": "The main page or initial view"
+  },
+  "my_position": "My Position",
+  "@my_position": {
+    "description": "The current location or position"
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Search for specific location or weather information"
+  },
+  "hint_search": "Enter city name or location",
+  "@hint_search": {
+    "description": "Hint for the search field"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Adjust and customize application preferences"
+  },
+  "my_favorites": "My Favorites",
+  "@my_favorites": {
+    "description": "Saved locations or weather forecasts for quick access"
+  },
+  "latitude": "Latitude",
+  "@latitude": {
+    "description": "The angular distance of a location north or south of the earth's equator"
+  },
+  "longitude": "Longitude",
+  "@longitude": {
+    "description": "The angular distance of a location east or west of the Prime Meridian"
+  },
+  "add_favorites": "Add Your Favorites",
+  "@add_favorites": {
+    "description": "Add locations or weather forecasts to your favorites list"
+  },
+  "units_of_measurement": "Units of Measurement",
+  "@units_of_measurement": {
+    "description": "Units of Measurement"
+  },
+  "temperature_unit": "Temperature Unit",
+  "@temperature_unit": {
+    "description": "Unit of measurement for temperature"
+  },
+  "wind_speed_unit": "Wind Speed Unit",
+  "@wind_speed_unit": {
+    "description": "Unit of measurement for wind speed"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Key for language selection"
+  },
+  "english": "English",
+  "@english": {
+    "description": "English language"
+  },
+  "arabic": "Arabic",
+  "@arabic": {
+    "description": "Arabic language"
+  },
+  "french": "French",
+  "@french": {
+    "description": "French language"
+  },
+  "sunrise": "Sunrise",
+  "@sunrise": {
+    "description": "The time in the morning when the sun appears or full daylight arrives"
+  },
+  "sunset": "Sunset",
+  "@sunset": {
+    "description": "The time in the evening when the sun disappears or daylight fades"
+  },
+  "moonrise": "Moonrise",
+  "@moonrise": {
+    "description": "The time in the evening when the moon appears or rises above the horizon"
+  },
+  "moonset": "Moonset",
+  "@moonset": {
+    "description": "The time in the morning when the moon disappears or sets below the horizon"
+  },
+  "no_moonset": "No Moonset",
+  "@no_moonset": {
+    "description": "Indicates that there is no moonset at this location or on this day"
+  },
+  "snow_chance": "Snow Chance",
+  "@snow_chance": {
+    "description": "The likelihood of snowfall occurring at a specific time or place"
+  },
+  "will_it_snow": "Will it snow?",
+  "@will_it_snow": {
+    "description": "Inquiry about the possibility of snowfall."
+  },
+  "rain_chance": "Chance of rain",
+  "@rain_chance": {
+    "description": "The likelihood of precipitation in the form of rain."
+  },
+  "will_it_rain": "Will it rain?",
+  "@will_it_rain": {
+    "description": "Inquiry about the possibility of rainfall."
+  },
+  "average_humidity": "Average humidity",
+  "@average_humidity": {
+    "description": "The mean level of water vapor present in the air."
+  },
+  "total_snowfall": "Total snowfall",
+  "@total_snowfall": {
+    "description": "The cumulative amount of snowfall over a specific period of time."
+  },
+  "total_precipitation": "Total precipitation",
+  "@total_precipitation": {
+    "description": "The cumulative amount of precipitation over a specific period of time, including rain, snow, or any other form of precipitation."
+  },
+  "maximum_wind": "Maximum wind",
+  "@maximum_wind": {
+    "description": "The highest recorded wind speed during a specific period of time."
+  },
+  "wind_direction": "Wind direction",
+  "@wind_direction": {
+    "description": "The direction from which the wind is coming, expressed in degrees or cardinal directions (e.g., north, south, etc.)."
+  },
+  "feels_like": "Feels like",
+  "@feels_like": {
+    "description": "The perceived temperature accounting for the effects of wind chill, humidity, etc."
+  },
+  "snow": "Snow",
+  "@snow": {
+    "description": "The presence of snowfall, often measured in inches or centimeters."
+  },
+  "yes": "Yes",
+  "@yes": {
+    "description": "Indicates the presence of snow or rain."
+  },
+  "no": "No",
+  "@no": {
+    "description": "Indicates the absence of snow or rain."
+  },
+  "next_x_days": "Next {numberDays} days",
+  "@next_x_days": {
+    "description": "Description for the next {numberDays} days",
+    "placeholders": {
+      "numberDays": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "location_permission_title": "Allow access to your location",
+  "@location_permission_title": {
+    "description": "Title to request permission for accessing the user's location."
+  },
+  "location_permission_description": "We'll need your location to provide you with a better experience",
+  "@location_permission_description": {
+    "description": "Prompt to request permission for accessing the user's location."
+  },
+  "accept_permission": "Accept Permission",
+  "@accept_permission": {
+    "description": "Button label to grant permission for accessing the user's location."
+  },
+  "not_now": "Not Now",
+  "@not_now": {
+    "description": "Option to indicate that the action will not be performed now."
+  },
+  "details": "Details",
+  "@details": {
+    "description": "Details Information."
+  }
+}

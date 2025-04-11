@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:weather/l10n/l10n.dart';
+import 'package:weather/layouts/weather_layout.dart';
+import 'package:weather/modules/on_permission/on_permission_screen.dart';
+import 'package:weather/shared/bloc_observer.dart';
+import 'package:weather/shared/constants/constants.dart';
+import 'package:weather/shared/cubit/cubit.dart';
+import 'package:weather/shared/cubit/states.dart';
+import 'package:weather/shared/network/local/cache_helper.dart';
+import 'package:weather/shared/network/remote/dio_help.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'layouts/cubit/cubit.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  Bloc.observer = const AppBlocObserver();
+  await CacheHelper.init();
+  DioHelper.init();
+  Widget startScreen = const OnPermissionScreen();
+  if(CacheHelper.getData(key: "location") != null) {
+    startScreen=const WeatherLayout();
+  }
+  runApp(
+      MyApp(startScreen: startScreen)
+  );
+}
+
+class MyApp extends StatelessWidget {
+
+  final Widget startScreen;
+
+  const MyApp({super.key, required this.startScreen});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (BuildContext context) => AppCubit()..initSettings(),
+        ),
+        BlocProvider(
+          create: (BuildContext context) => WeatherCubit()..addMyLocation()..initMyFavorites()..getHomeData(),
+        )
+      ],
+      child: BlocConsumer<AppCubit, AppStates>(
+        listener: (BuildContext context, AppStates state) {  },
+        builder: (BuildContext context, AppStates state) {
+          AppCubit cubit = AppCubit.get(context);
+          return MaterialApp(
+              debugShowCheckedModeBanner: false,
+              supportedLocales: L10n.all,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              locale: Locale(cubit.params[ID_LANG].toString()),
+              theme: ThemeData(
+                  fontFamily: 'OpenSans',
+                  textTheme: const TextTheme(
+                      labelMedium: TextStyle(color: Colors.white)
+                  )
+              ),
+              home: startScreen
+          );
+        },
+      ),
+    );
+  }
+}
