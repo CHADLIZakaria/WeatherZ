@@ -6,6 +6,9 @@
         android:label="WeatherZ"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-8602987572622065~8219660938"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"

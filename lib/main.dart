@@ -1,21 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:weather/l10n/l10n.dart';
 import 'package:weather/layouts/weather_layout.dart';
 import 'package:weather/modules/on_permission/on_permission_screen.dart';
 import 'package:weather/shared/bloc_observer.dart';
 import 'package:weather/shared/constants/constants.dart';
+import 'package:weather/shared/cubit/banner_ad_cubit.dart';
 import 'package:weather/shared/cubit/cubit.dart';
 import 'package:weather/shared/cubit/states.dart';
 import 'package:weather/shared/network/local/cache_helper.dart';
-import 'package:weather/shared/network/remote/dio_help.dart';
+import 'package:weather/shared/network/remote/dio_helper_custom.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'layouts/cubit/cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  MobileAds.instance.initialize();
   Bloc.observer = const AppBlocObserver();
+  await dotenv.load();
   await CacheHelper.init();
   DioHelper.init();
   Widget startScreen = const OnPermissionScreen();
@@ -42,7 +47,10 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (BuildContext context) => WeatherCubit()..addMyLocation()..initMyFavorites()..getHomeData(),
-        )
+        ),
+        BlocProvider(
+          create: (_) => BannerAdCubit()..loadBannerAd(context),
+        ),
       ],
       child: BlocConsumer<AppCubit, AppStates>(
         listener: (BuildContext context, AppStates state) {  },

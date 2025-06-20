@@ -8,7 +8,7 @@ import '../../modules/my_location/my_location_screen.dart';
 import '../../modules/search/search_screen.dart';
 import '../../modules/settings/settings_screen.dart';
 import '../../shared/network/local/cache_helper.dart';
-import '../../shared/network/remote/dio_help.dart';
+import '../../shared/network/remote/dio_helper_custom.dart';
 
 class WeatherCubit extends Cubit<WeatherStates> {
   int currentPage = 0;

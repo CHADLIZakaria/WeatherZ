@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:weather/shared/constants/constants.dart';
 import 'package:weather/shared/network/local/cache_helper.dart';
 
@@ -14,7 +15,7 @@ class DioHelper {
       BaseOptions(
         baseUrl: 'http://api.weatherapi.com/v1/',
         queryParameters: {
-          'key':'fdb776105ce7401a8eb180345241503',
+          'key':  dotenv.env['WEATHER_API_KEY'] ?? '',
           'lang': lang
         }
       )

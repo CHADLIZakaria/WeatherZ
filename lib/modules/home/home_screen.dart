@@ -1,12 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
 import 'package:weather/layouts/cubit/states.dart';
 import 'package:weather/modules/hourly_forecast/hourly_forecast.dart';
 import 'package:weather/shared/components/components.dart';
 import 'package:weather/shared/constants/colors.dart';
 import '../../layouts/cubit/cubit.dart';
+import '../../shared/cubit/banner_ad_cubit.dart';
+import '../../shared/cubit/banner_ad_state.dart';
 import '../../shared/helper/helper_units.dart';
 import '../daily_forecast/daily_forecast.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -102,54 +105,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                  ],
-                )),
-                const SizedBox(height: 15,),
-                card(
-                  widget: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          children: [
-                            Image(
-                              image: NetworkImage('https:${cubit.forecastModel!.current?.condition?.icon!}'),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(width: 10,),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              FittedBox(
-                                child: defaultText(
-                                  text: HelperUnits.getTemp(
-                                      tempC: cubit.forecastModel!.current?.tempC,
-                                      tempF: cubit.forecastModel!.current?.tempF
-                                  ),
-                                  context: context,
-                                  fontSize: 45,
-                                  fontFamily: 'Caveat',
-                                  fontWeight: FontWeight.w700,
-                                  textDirection: ui.TextDirection.ltr,
-                                ),
-                              ),
-                              FittedBox(
-                                child: Text(cubit.forecastModel!.current!.condition!.text!,
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 18
-                                  ),
-                                )
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  ])
                 ),
                 const SizedBox(height: 15,),
                 card(
@@ -287,6 +243,24 @@ class HomeScreen extends StatelessWidget {
                   ),
                   body: buildListForecastBody(list: cubit.forecastModel!.forecast!.forecastday![0].hour!,),
                 ),
+                BlocBuilder<BannerAdCubit, BannerAdState>(
+                  builder: (context, state) {
+                    if (state is BannerAdLoaded) {
+                      final bannerAd = context.read<BannerAdCubit>().bannerAd!;
+                      return Column(
+                        children: [
+                          const SizedBox(height: 15,),
+                          SizedBox(
+                              width: bannerAd.size.width.toDouble(),
+                              height: bannerAd.size.height.toDouble(),
+                              child: AdWidget(ad: bannerAd)
+                          ),
+                        ],
+                      );
+                    }
+                    return const SizedBox();
+                  },
+                ),
                 const SizedBox(height: 15,),
                 defaultCard(
                     header: Row(
@@ -296,35 +270,35 @@ class HomeScreen extends StatelessWidget {
                         SizedBox(
                           height: 30,
                           child: MaterialButton(
-                            padding: const EdgeInsets.all(0),
-                            height: 30,
-                            elevation: 10,
-                            onPressed: () {
-                              Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                  DailyForecast(
-                                    dailyForecast: cubit.forecastModel!.forecast!.forecastday!,
-                                    isDay: cubit.forecastModel!.current!.isDay==1
+                              padding: const EdgeInsets.all(0),
+                              height: 30,
+                              elevation: 10,
+                              onPressed: () {
+                                Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                                    DailyForecast(
+                                        dailyForecast: cubit.forecastModel!.forecast!.forecastday!,
+                                        isDay: cubit.forecastModel!.current!.isDay==1
+                                    ),
+                                ));
+                              },
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    '${cubit.forecastModel!.forecast!.forecastday!.length} ${appLocalizations.days}',
+                                    style: TextStyle(
+                                        color: textColor
+                                    ),
                                   ),
-                              ));
-                            },
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Text(
-                                  '${cubit.forecastModel!.forecast!.forecastday!.length} ${appLocalizations.days}',
-                                  style: TextStyle(
-                                    color: textColor
+                                  const SizedBox(width: 5,),
+                                  Icon(
+                                      CupertinoIcons.right_chevron,
+                                      size: 14,
+                                      color: textColor
                                   ),
-                              ),
-                              const SizedBox(width: 5,),
-                              Icon(
-                                CupertinoIcons.right_chevron,
-                                size: 14,
-                                color: textColor
-                              ),
-                            ],
-                          )
-                         ),
+                                ],
+                              )
+                          ),
                         )
                       ],
                     ),
