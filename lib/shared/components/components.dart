@@ -1,10 +1,9 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather/layouts/cubit/cubit.dart';
 import 'package:weather/shared/constants/colors.dart';
 import '../../models/search_model.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'dart:ui' as ui;
+import 'package:weather/l10n/app_localizations.dart';
 
 Widget defaultText({
   required String text,
@@ -69,7 +68,7 @@ Widget buildLocationComponent({required SearchModel model, required BuildContext
     padding: const EdgeInsets.all(10),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.vertical(bottom: Radius.circular(isLast ? 5: 0)),
-      color: Colors.white.withOpacity(0.75),
+      color: Colors.white.withValues(alpha: 0.75),
     ),
     height: 100,
     child: Column(
@@ -133,7 +132,7 @@ Widget defaultCard({required Widget header, required Widget body}) => Column(
       width: double.infinity,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: const Color(0xffF8F8F8).withOpacity(0.8),
+        color: const Color(0xffF8F8F8).withValues(alpha: 0.8),
         border: const Border(
           bottom: BorderSide(color: Color(0xffCCCCCC), width: 1),
         ),
@@ -148,7 +147,7 @@ Widget defaultCard({required Widget header, required Widget body}) => Column(
 Widget card({required Widget widget}) => Container(
   decoration: BoxDecoration(
     borderRadius: BorderRadius.circular(5),
-    color: Colors.white.withOpacity(0.75),
+    color: Colors.white.withValues(alpha: 0.75),
   ),
   child: widget,
 );

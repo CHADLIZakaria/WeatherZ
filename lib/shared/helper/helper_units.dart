@@ -1,8 +1,7 @@
-import 'package:flutter/cupertino.dart';
-import 'package:intl/intl.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:weather/shared/constants/constants.dart';
 import 'package:weather/shared/network/local/cache_helper.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:weather/l10n/app_localizations.dart';
 
 class HelperUnits {
   static String getTemp({required double tempC, required double tempF}) {

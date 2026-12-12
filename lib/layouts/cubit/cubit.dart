@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather/layouts/cubit/states.dart';
 import '../../models/forecast_model.dart';
@@ -36,7 +36,7 @@ class WeatherCubit extends Cubit<WeatherStates> {
     emit(WeatherChangeBottomNavigationBarState());
   }
 
-  getHomeData() {
+  void getHomeData() {
     emit(WeatherLoadingGetHomeDataState());
     DioHelper.get(url: 'forecast.json', queryParams: {'q': CacheHelper.getData(key: 'location'), 'days': '14'}).then((value) {
       forecastModel = ForecastModel.fromJSON(value.data);
@@ -44,7 +44,7 @@ class WeatherCubit extends Cubit<WeatherStates> {
     });
   }
 
-  getSearch({required String keyword}) {
+  void getSearch({required String keyword}) {
     emit(WeatherLoadingSearchDataSuccessState());
     searchModel = [];
     DioHelper.get(url: 'search.json', queryParams: {'q': keyword}).then((value) {
@@ -55,7 +55,7 @@ class WeatherCubit extends Cubit<WeatherStates> {
     });
   }
 
-  toggleFavorites({required SearchModel myFavorite}) {
+  void toggleFavorites({required SearchModel myFavorite}) {
     if(myFavorites.contains(myFavorite)) {
       myFavorites.remove(myFavorite);
     }
@@ -71,7 +71,7 @@ class WeatherCubit extends Cubit<WeatherStates> {
     emit(WeatherToggleFavoriteLocationState());
   }
 
-  setMyLocation({required SearchModel newLocation}) {
+  void setMyLocation({required SearchModel newLocation}) {
     //Add old location to favorite and Remove the new one from it
     myFavorites.add(myLocation);
     myFavorites.remove(newLocation);
@@ -91,7 +91,7 @@ class WeatherCubit extends Cubit<WeatherStates> {
     );
   }
 
-  addMyLocation()  {
+  void addMyLocation()  {
     if(CacheHelper.getData(key: 'location') != null) {
       String location = CacheHelper.getData(key: 'location');
       DioHelper.get(url: 'search.json', queryParams: {'q': location}).then((value) {
@@ -103,7 +103,7 @@ class WeatherCubit extends Cubit<WeatherStates> {
     }
   }
 
-  initMyFavorites() {
+  void initMyFavorites() {
     List<Object?> favorites = CacheHelper.getData(key: 'favorites') ?? [];
     for (var favorite in favorites) {
       DioHelper.get(url: 'search.json', queryParams: {'q': favorite}).then((value) {
@@ -115,7 +115,7 @@ class WeatherCubit extends Cubit<WeatherStates> {
     }
   }
 
-  changeDailyPageView(int index) {
+  void changeDailyPageView(int index) {
     dailyPageViewIndex = index;
     emit(WeatherChangePageViewState());
   }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Color iconColor = const Color(0xff7AA2E3);
 Color textColor = const Color(0xff537296);

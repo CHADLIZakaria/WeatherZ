@@ -1,10 +1,9 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather/layouts/cubit/cubit.dart';
 import '../../layouts/cubit/states.dart';
 import '../../shared/components/components.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:weather/l10n/app_localizations.dart';
 import '../../shared/constants/colors.dart';
 
 class MyLocationScreen extends StatelessWidget {
@@ -40,7 +39,7 @@ class MyLocationScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       borderRadius: const BorderRadius.vertical(bottom: Radius.circular(5)),
-                      color: Colors.white.withOpacity(0.75),
+                      color: Colors.white.withValues(alpha: 0.75),
                     ),
                     height: 100,
                     child: Center(
@@ -58,7 +57,7 @@ class MyLocationScreen extends StatelessWidget {
                    // height: 300, // Set a fixed height or calculate dynamically
                     child: ListView.separated(
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (BuildContext context, int index) {
                         return buildLocationComponent(
                           model: cubit.myFavorites[index],

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:weather/layouts/weather_layout.dart';
 import 'package:weather/shared/network/local/cache_helper.dart';
 import '../../shared/constants/colors.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:weather/l10n/app_localizations.dart';
 
 class OnPermissionScreen extends StatelessWidget {
   const OnPermissionScreen({super.key});

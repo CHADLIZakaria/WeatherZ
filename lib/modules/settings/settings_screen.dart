@@ -1,8 +1,8 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather/shared/constants/colors.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:weather/l10n/app_localizations.dart';
 import 'package:weather/shared/constants/constants.dart';
 import 'package:weather/shared/cubit/cubit.dart';
 import 'package:weather/shared/cubit/states.dart';
@@ -30,7 +30,7 @@ class SettingsScreen extends StatelessWidget {
                     body: Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(5)),
                       ),
                       child: buildMeasuringUnit(
@@ -55,7 +55,7 @@ class SettingsScreen extends StatelessWidget {
                     body: Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(5)),
                       ),
                       child: Column(

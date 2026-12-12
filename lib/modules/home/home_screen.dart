@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:intl/intl.dart';
@@ -12,7 +12,7 @@ import '../../shared/cubit/banner_ad_cubit.dart';
 import '../../shared/cubit/banner_ad_state.dart';
 import '../../shared/helper/helper_units.dart';
 import '../daily_forecast/daily_forecast.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:weather/l10n/app_localizations.dart';
 import 'dart:ui' as ui;
 
 class HomeScreen extends StatelessWidget {
@@ -113,7 +113,7 @@ class HomeScreen extends StatelessWidget {
                     height: 150,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(5),
-                      color: Colors.grey.withOpacity(0.8),
+                      color: Colors.grey.withValues(alpha: 0.8),
                     ),
                     child: GridView.count(
                       scrollDirection: Axis.horizontal,
@@ -180,7 +180,7 @@ class HomeScreen extends StatelessWidget {
                         },
                       ].map((element) {
                         return Container(
-                          color: const Color(0xffF8F8F8).withOpacity(0.8),
+                          color: const Color(0xffF8F8F8).withValues(alpha: 0.8),
                           padding: const EdgeInsets.all(4),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -315,7 +315,7 @@ class HomeScreen extends StatelessWidget {
   Widget buildListForecastBody({required List list}) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
     decoration: BoxDecoration(
-      color: Colors.white.withOpacity(0.75),
+      color: Colors.white.withValues(alpha: 0.75),
       borderRadius: const BorderRadius.vertical(bottom: Radius.circular(5)),
     ),
     child: Column(
@@ -373,7 +373,7 @@ class HomeScreen extends StatelessWidget {
   Widget buildListDailyForecastBody({required List list}) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
     decoration: BoxDecoration(
-      color: Colors.white.withOpacity(0.75),
+      color: Colors.white.withValues(alpha: 0.75),
       borderRadius: const BorderRadius.vertical(bottom: Radius.circular(5)),
     ),
     child: ListView.separated(

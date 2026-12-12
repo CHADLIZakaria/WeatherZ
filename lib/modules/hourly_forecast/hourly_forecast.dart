@@ -1,10 +1,10 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:weather/shared/helper/helper_units.dart';
 import '../../models/forecast_model.dart';
 import '../../shared/constants/colors.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:weather/l10n/app_localizations.dart';
 import 'dart:ui' as ui;
 
 class HourlyForecast extends StatelessWidget {
@@ -32,7 +32,7 @@ class HourlyForecast extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 0),
             child: Container(
-              color: Colors.white.withOpacity(.7),
+              color: Colors.white.withValues(alpha: .7),
               child: SafeArea(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

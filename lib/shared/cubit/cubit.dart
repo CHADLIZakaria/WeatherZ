@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather/layouts/cubit/cubit.dart';
 import 'package:weather/shared/constants/constants.dart';
@@ -12,7 +12,7 @@ class AppCubit extends Cubit<AppStates> {
 
   static AppCubit get(context) => BlocProvider.of(context);
 
-  initSettings() {
+  void initSettings() {
     if(CacheHelper.getData(key: "params") == null) {
       params = ['en', 'C', 'kmh', 'mb', 'mm', 'km'];
       CacheHelper.putData(key: "params", value: params);

@@ -153,7 +153,7 @@ class Forecast {
     if (json['forecastday'] != null) {
       forecastday = <Forecastday>[];
       json['forecastday'].forEach((v) {
-        forecastday!.add(new Forecastday.fromJSON(v));
+        forecastday!.add(Forecastday.fromJSON(v));
       });
     }
   }
@@ -172,12 +172,12 @@ class Forecastday {
   Forecastday.fromJSON(Map<String, dynamic> json) {
     date = json['date'];
     dateEpoch = json['date_epoch'];
-    day = json['day'] != null ? new Day.fromJSON(json['day']) : null;
-    astro = json['astro'] != null ? new Astro.fromJSON(json['astro']) : null;
+    day = json['day'] != null ? Day.fromJSON(json['day']) : null;
+    astro = json['astro'] != null ? Astro.fromJSON(json['astro']) : null;
     if (json['hour'] != null) {
       hour = <Hour>[];
       json['hour'].forEach((v) {
-        hour!.add(new Hour.fromJson(v));
+        hour!.add(Hour.fromJson(v));
       });
     }
   }
@@ -369,7 +369,7 @@ class Hour {
     tempF = json['temp_f'];
     isDay = json['is_day'];
     condition = json['condition'] != null
-        ? new Condition.fromJSON(json['condition'])
+        ? Condition.fromJSON(json['condition'])
         : null;
     windMph = json['wind_mph'];
     windKph = json['wind_kph'];

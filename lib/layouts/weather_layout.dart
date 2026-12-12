@@ -1,11 +1,11 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather/layouts/cubit/cubit.dart';
 import 'package:weather/layouts/cubit/states.dart';
 import 'package:weather/modules/splash/splash_screen.dart';
 import 'package:weather/shared/constants/colors.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:weather/l10n/app_localizations.dart';
 
 class WeatherLayout extends StatelessWidget {
   const WeatherLayout({super.key});
@@ -38,7 +38,7 @@ class WeatherLayout extends StatelessWidget {
                    )
                ),
                child: Container(
-                 color: Colors.white.withOpacity(0.6),
+                 color: Colors.white.withValues(alpha: 0.6),
                  child: SafeArea(child: cubit.pages[cubit.currentPage]),
                ),
              ),
@@ -49,7 +49,7 @@ class WeatherLayout extends StatelessWidget {
                  padding: const EdgeInsets.all(20),
                  decoration: BoxDecoration(
                    color: cubit.forecastModel!.current?.isDay==1 ?
-                   Colors.white.withOpacity(0.7): const Color(0xff38383D),
+                   Colors.white.withValues(alpha: 0.7): const Color(0xff38383D),
                    borderRadius: const BorderRadius.all(Radius.circular(20)),
                  ),
                  child: Row(
