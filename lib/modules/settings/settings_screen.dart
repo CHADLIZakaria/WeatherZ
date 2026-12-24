@@ -31,7 +31,7 @@ class SettingsScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.6),
-                        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(5)),
+                        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(15)),
                       ),
                       child: buildMeasuringUnit(
                         values: [
@@ -170,7 +170,7 @@ class SettingsScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 4),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(15),
           ),
           child: Row(
             children: values.map((element)  {
@@ -187,7 +187,7 @@ class SettingsScreen extends StatelessWidget {
                    foregroundColor: currentValue==code  ? Colors.white : iconColor,
                    backgroundColor: currentValue==code ? iconColor: Colors.white,
                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(20)),
+                      borderRadius: BorderRadius.all(Radius.circular(5)),
                    ),
                   ),
                   child: FittedBox(

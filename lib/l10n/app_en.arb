@@ -23,10 +23,13 @@
   "@rainfall": {
     "description": "The amount of rainfall in a specific area over a certain period of time"
   },
+  "rain": "Rain",
   "wind_gust": "Wind Gust",
   "@wind_gust": {
     "description": "A sudden, brief increase in wind speed"
   },
+  "dew_point": "Dew point",
+  "gusts": "Gusts",
   "humidity": "Humidity",
   "@humidity": {
     "description": "The amount of water vapor present in the air"

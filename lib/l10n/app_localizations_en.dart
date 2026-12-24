@@ -27,7 +27,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rainfall => 'Rainfall';
 
   @override
+  String get rain => 'Rain';
+
+  @override
   String get wind_gust => 'Wind Gust';
+
+  @override
+  String get dew_point => 'Dew point';
+
+  @override
+  String get gusts => 'Gusts';
 
   @override
   String get humidity => 'Humidity';

@@ -27,7 +27,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rainfall => 'الأمطار';
 
   @override
+  String get rain => 'الأمطار';
+
+  @override
   String get wind_gust => 'زخات الرياح';
+
+  @override
+  String get dew_point => 'Dew Point';
+
+  @override
+  String get gusts => 'Gusts';
 
   @override
   String get humidity => 'الرطوبة';

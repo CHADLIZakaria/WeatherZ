@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-Color iconColor = const Color(0xff7AA2E3);
+Color iconColor = const Color(0xff4a72c4);
 Color textColor = const Color(0xff537296);
 TextStyle textStyle = TextStyle(
     color: textColor,

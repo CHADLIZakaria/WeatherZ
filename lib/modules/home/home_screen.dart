@@ -23,6 +23,7 @@ class HomeScreen extends StatelessWidget {
     return BlocConsumer<WeatherCubit, WeatherStates>(
       listener: (BuildContext context, WeatherStates state) {},
       builder: (BuildContext context, WeatherStates state) {
+        int currentHour = DateTime.now().hour;
         WeatherCubit cubit = WeatherCubit.get(context);
         AppLocalizations appLocalizations = AppLocalizations.of(context)!;
         return state is WeatherLoadingGetHomeDataState ? const Center(child: CircularProgressIndicator()):
@@ -32,178 +33,64 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.max,
               children: <Widget>[
-                card(widget: Column(
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            defaultText(text: DateFormat("EEEE", HelperUnits.dayFormat()).format(DateFormat("yyyy-MM-dd").parse(cubit.forecastModel!.location!.localtime!)), context: context),
-                            const SizedBox(width: 10,),
-                            defaultText(text: '${cubit.forecastModel!.location!.localtime}', context: context),
-                          ],
+                        defaultText(text: '${cubit.forecastModel!.location?.name}, ${cubit.forecastModel!.location?.country}', context: context, fontWeight: FontWeight.bold),
+                        defaultText(text: DateFormat('EEE dd MMM yyyy HH:mm', 'en').format(DateTime.parse(cubit.forecastModel!.location!.localtime!)), context: context),
+                        defaultText(text: '${cubit.forecastModel!.location?.lat}, ${cubit.forecastModel!.location?.lon} ${cubit.forecastModel!.location?.tzId}', context: context),
+                      ],
+                    ),
+                    IconButton(
+                        onPressed: () {
+                          cubit.getHomeData();
+                        },
+                        icon: const Icon(CupertinoIcons.arrow_clockwise)
+                    )
+                  ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        defaultText(
+                          text: HelperUnits.getTemp(
+                              tempC: cubit.forecastModel!.current?.tempC,
+                              tempF: cubit.forecastModel!.current?.tempF
+                            ),
+                          fontSize: 50,
+                          fontWeight: FontWeight.bold,
+                          context: context
                         ),
-                        IconButton(
-                          onPressed: () {
-                            cubit.getHomeData();
-                          },
-                          icon: const Icon(CupertinoIcons.refresh_bold)
+                        defaultText(
+                          text: cubit.forecastModel!.current?.condition?.text?? '',
+                          context: context,
+                          fontWeight: FontWeight.bold
+                        ),
+                        defaultText(
+                            text: 'Feels like ${HelperUnits.getTemp(
+                              tempC:  cubit.forecastModel!.current!.feelslikeC!,
+                              tempF:  cubit.forecastModel!.current!.feelslikeF,
+                            )}  Max ${HelperUnits.getTemp(
+                              tempC:  cubit.forecastModel!.forecast!.forecastday![0].day!.mintempC!,
+                              tempF:  cubit.forecastModel!.forecast!.forecastday![0].day!.maxtempF!,
+                            )} / Min ${HelperUnits.getTemp(
+                              tempC:  cubit.forecastModel!.forecast!.forecastday![0].day!.mintempC!,
+                              tempF:  cubit.forecastModel!.forecast!.forecastday![0].day!.mintempF!,
+                            )}',
+                            context: context
                         )
                       ],
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Row(
-                              children: [
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    defaultText(text: '${appLocalizations.latitude}: ', context: context, fontSize: 12,),
-                                    defaultText(text: '${appLocalizations.longitude}: ', context: context, fontSize: 12,),
-                                  ],
-                                ),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    defaultText(text: cubit.forecastModel!.location!.lat!.toString(), context: context, fontSize: 12,),
-                                    defaultText(text: cubit.forecastModel!.location!.lon!.toString(), context: context, fontSize: 12,),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 5,),
-                        defaultText(text: '|', context: context),
-                        const SizedBox(width: 5,),
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
-                              Text(
-                                '${cubit.forecastModel!.location?.name}, ${cubit.forecastModel!.location?.country}',
-                                style: const TextStyle(fontSize: 12),
-                                maxLines: 2,
-                                overflow: TextOverflow.fade,
-                                textAlign: TextAlign.center,
-                              ),
-                              defaultText(
-                                  text: cubit.forecastModel!.location!.tzId!,
-                                  fontSize: 12,
-                                  context: context),
-                            ],
-                          ),
-                        ),
-                      ],
+                    Image(
+                      image: NetworkImage('https:${cubit.forecastModel!.current?.condition?.icon}'),
                     ),
-                  ])
-                ),
-                const SizedBox(height: 15,),
-                card(
-                  widget: Container(
-                    height: 150,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      color: Colors.grey.withValues(alpha: 0.8),
-                    ),
-                    child: GridView.count(
-                      scrollDirection: Axis.horizontal,
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 1,
-                      crossAxisSpacing: 1,
-                      padding: EdgeInsets.zero,
-                      childAspectRatio: 0.7,
-                      children: [
-                        {
-                          'text': appLocalizations.wind,
-                          'icon': CupertinoIcons.wind,
-                          'data': HelperUnits.getWind(
-                            windKmh: cubit.forecastModel!.current?.windKph,
-                            windMh: cubit.forecastModel!.current?.windMph
-                          )
-                        },
-                        {
-                          'text': appLocalizations.pressure,
-                          'icon': Icons.dew_point,
-                          'data': HelperUnits.getPressure(
-                            pressureMb: cubit.forecastModel!.current?.pressureMb,
-                            pressureIn: cubit.forecastModel!.current?.pressureIn
-                          )
-                        },
-                        {
-                          'text': appLocalizations.precipitation,
-                          'icon': CupertinoIcons.umbrella,
-                          'data': HelperUnits.getPrecipitation(
-                            precipitationIn: cubit.forecastModel!.current?.precipMm,
-                            precipitationMm: cubit.forecastModel!.current?.precipMm
-                          )
-                        },
-                        {
-                          'text': appLocalizations.visibility,
-                          'icon': CupertinoIcons.eye,
-                          'data': HelperUnits.getVisibility(
-                            visibilityMiles: cubit.forecastModel!.current?.visMiles,
-                            visibilityKm: cubit.forecastModel!.current?.visKm
-                          )
-                        },
-                        {
-                          'text': appLocalizations.wind_gust,
-                          'icon': CupertinoIcons.wind_snow,
-                          'data': HelperUnits.getWind(
-                            windKmh: cubit.forecastModel!.current?.gustKph,
-                            windMh: cubit.forecastModel!.current?.gustMph
-                          )
-                        },
-                        {
-                          'text': appLocalizations.cloud_cover,
-                          'icon': CupertinoIcons.cloud,
-                          'data': '${cubit.forecastModel!.current?.cloud} %'
-                        },
-                        {
-                          'text': appLocalizations.humidity,
-                          'icon': CupertinoIcons.thermometer,
-                          'data': '${cubit.forecastModel!.current?.humidity} %'
-                        },
-                        {
-                          'text': appLocalizations.uv,
-                          'icon': Icons.wb_sunny_outlined,
-                          'data': '${cubit.forecastModel!.current?.uv}'
-                        },
-                      ].map((element) {
-                        return Container(
-                          color: const Color(0xffF8F8F8).withValues(alpha: 0.8),
-                          padding: const EdgeInsets.all(4),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(element['text'].toString()),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Icon(element['icon'] as IconData, color: iconColor,),
-                                  const SizedBox(width: 2,),
-                                  Text(
-                                    element['data'].toString(),
-                                    style: TextStyle(color: textColor),
-                                    textDirection: ui.TextDirection.ltr,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  ),
+                  ],
                 ),
                 const SizedBox(height: 15,),
                 defaultCard(
@@ -214,34 +101,229 @@ class HomeScreen extends StatelessWidget {
                       SizedBox(
                         height: 30,
                         child: MaterialButton(
-                          padding: const EdgeInsets.all(0),
-                          height: 30,
-                          elevation: 10,
-                          onPressed: () {
-                            Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
-                                HourlyForecast(
-                                  hours: cubit.forecastModel!.forecast!.forecastday![0].hour!,
-                                  isDay: cubit.forecastModel!.current!.isDay==1
+                            padding: const EdgeInsets.all(0),
+                            height: 30,
+                            elevation: 10,
+                            onPressed: () {
+                              Navigator.of(context).push(MaterialPageRoute(builder: (context) =>
+                                  HourlyForecast(
+                                      hours: cubit.forecastModel!.forecast!.forecastday![0].hour!,
+                                      isDay: cubit.forecastModel!.current!.isDay==1
+                                  ),
+                              ));
+                            },
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Text('${cubit.forecastModel!.forecast!.forecastday![0].hour!.length} ${appLocalizations.hours}',
+                                  style: TextStyle(
+                                    color: textColor,
+                                    decorationColor: textColor,
+                                    decoration: TextDecoration.underline,
+                                  ),
                                 ),
-                            ));
-                          },
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Text('${cubit.forecastModel!.forecast!.forecastday![0].hour!.length} ${appLocalizations.hours}',
-                                style: TextStyle(
-                                  color: textColor
-                                ),
-                              ),
-                              const SizedBox(width: 5,),
-                              Icon(CupertinoIcons.right_chevron, size: 14, color: textColor)
-                            ],
-                          )
+                                const SizedBox(width: 5,),
+                                Icon(CupertinoIcons.right_chevron, size: 14, color: textColor)
+                              ],
+                            )
                         ),
                       )
                     ],
                   ),
-                  body: buildListForecastBody(list: cubit.forecastModel!.forecast!.forecastday![0].hour!,),
+                  body: buildListForecastBody(list: cubit.forecastModel!.forecast!.forecastday![0].hour!.where((item) {
+                    final hour = DateTime.parse(item.time!).hour;
+                    return hour >= currentHour;
+                  }).take(6).toList(),),
+                ),
+                const SizedBox(height: 15,),
+                GridView.count(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  scrollDirection: Axis.vertical,
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 5,
+                  crossAxisSpacing: 5,
+                  padding: EdgeInsets.zero,
+                  mainAxisExtent: 70,
+                  children: [
+                    {
+                      'title': appLocalizations.wind,
+                      'subtitle': 'Dir. ${cubit.forecastModel!.current?.windDir}',
+                      'icon': CupertinoIcons.wind,
+                      'value': HelperUnits.getWind(
+                          windKmh: cubit.forecastModel!.current?.windKph,
+                          windMh: cubit.forecastModel!.current?.windMph).split(" ")[0],
+                      'unit': HelperUnits.getWind(
+                                windKmh: cubit.forecastModel!.current?.windKph,
+                                windMh: cubit.forecastModel!.current?.windMph).split(" ")[1]
+                    },
+                    {
+                      'title': appLocalizations.gusts,
+                      'icon': CupertinoIcons.wind,
+                      'value': HelperUnits.getWind(
+                          windKmh: cubit.forecastModel!.current?.gustKph,
+                          windMh: cubit.forecastModel!.current?.gustMph).split(" ")[0],
+                      'unit': HelperUnits.getWind(
+                          windKmh: cubit.forecastModel!.current?.gustKph,
+                          windMh: cubit.forecastModel!.current?.gustMph).split(" ")[1]
+                    },
+                    {
+                      'title': appLocalizations.rain,
+                      'icon': CupertinoIcons.umbrella,
+                      'value': HelperUnits.getPrecipitation(
+                          precipitationIn: cubit.forecastModel!.current?.precipIn,
+                          precipitationMm: cubit.forecastModel!.current?.precipMm
+                      ).split(" ")[0],
+                      'unit': HelperUnits.getPrecipitation(
+                          precipitationIn: cubit.forecastModel!.current?.precipIn,
+                          precipitationMm: cubit.forecastModel!.current?.precipMm
+                      ).split(" ")[1],
+                    },
+                    {
+                      'title': appLocalizations.humidity,
+                      'icon': CupertinoIcons.thermometer,
+                      'value': cubit.forecastModel!.current?.humidity,
+                      'unit': '%',
+                    },
+                    {
+                      'title': appLocalizations.feels_like,
+                      'icon': CupertinoIcons.umbrella,
+                      'value': HelperUnits.getTemp(
+                          tempC: cubit.forecastModel!.current?.feelslikeC,
+                          tempF: cubit.forecastModel!.current?.feelslikeF
+                      ).split(" ")[0],
+                      'unit': HelperUnits.getTemp(
+                          tempC: cubit.forecastModel!.current?.feelslikeC,
+                          tempF: cubit.forecastModel!.current?.feelslikeF
+                      ).split(" ")[1],
+                    },
+                    {
+                      'title': appLocalizations.dew_point,
+                      'icon': CupertinoIcons.umbrella,
+                      'value': HelperUnits.getTemp(
+                          tempC: cubit.forecastModel!.current?.feelslikeC,
+                          tempF: cubit.forecastModel!.current?.feelslikeF
+                      ).split(" ")[0],
+                      'unit': HelperUnits.getTemp(
+                          tempC: cubit.forecastModel!.current?.feelslikeC,
+                          tempF: cubit.forecastModel!.current?.feelslikeF
+                      ).split(" ")[1],
+                    },
+                    {
+                      'title': appLocalizations.pressure,
+                      'icon': Icons.dew_point,
+                      'value': HelperUnits.getPressure(
+                          pressureMb: cubit.forecastModel!.current?.pressureMb,
+                          pressureIn: cubit.forecastModel!.current?.pressureIn
+                      ).split(" ")[0],
+                      'unit': HelperUnits.getPressure(
+                          pressureMb: cubit.forecastModel!.current?.pressureMb,
+                          pressureIn: cubit.forecastModel!.current?.pressureIn
+                      ).split(" ")[1]
+                    },
+                    {
+                      'title': appLocalizations.visibility,
+                      'icon': CupertinoIcons.eye,
+                      'value': HelperUnits.getVisibility(
+                          visibilityMiles: cubit.forecastModel!.current?.visMiles,
+                          visibilityKm: cubit.forecastModel!.current?.visKm).split(" ")[0],
+                      'unit': HelperUnits.getVisibility(
+                          visibilityMiles: cubit.forecastModel!.current?.visMiles,
+                          visibilityKm: cubit.forecastModel!.current?.visKm).split(" ")[1]
+                    },
+                    {
+                      'title': appLocalizations.cloud_cover,
+                      'icon': CupertinoIcons.cloud,
+                      'value': cubit.forecastModel!.current?.cloud,
+                      'unit': '%'
+                    },
+                    {
+                      'title': appLocalizations.uv,
+                      'icon': Icons.wb_sunny_outlined,
+                      'value': cubit.forecastModel!.current?.uv,
+                      'unit': '%'
+                    }
+                    /*
+                    {
+                      'title': appLocalizations.precipitation,
+                      'icon': CupertinoIcons.umbrella,
+                      'data': HelperUnits.getPrecipitation(
+                          precipitationIn: cubit.forecastModel!.current?.precipMm,
+                          precipitationMm: cubit.forecastModel!.current?.precipMm
+                      )
+                    },
+                    {
+                      'title': appLocalizations.visibility,
+                      'icon': CupertinoIcons.eye,
+                      'data': HelperUnits.getVisibility(
+                          visibilityMiles: cubit.forecastModel!.current?.visMiles,
+                          visibilityKm: cubit.forecastModel!.current?.visKm
+                      )
+                    },
+                    {
+                      'title': appLocalizations.wind_gust,
+                      'icon': CupertinoIcons.wind_snow,
+                      'data': HelperUnits.getWind(
+                          windKmh: cubit.forecastModel!.current?.gustKph,
+                          windMh: cubit.forecastModel!.current?.gustMph
+                      )
+                    },
+                    {
+                      'title': appLocalizations.cloud_cover,
+                      'icon': CupertinoIcons.cloud,
+                      'data': '${cubit.forecastModel!.current?.cloud} %',
+                      'value': cubit.forecastModel!.current?.cloud,
+                      'unit': '%'
+                    },
+                    {
+                      'text': appLocalizations.humidity,
+                      'icon': CupertinoIcons.thermometer,
+                      'data': '${cubit.forecastModel!.current?.humidity} %'
+                    },
+                    {
+                      'title': appLocalizations.uv,
+                      'icon': Icons.wb_sunny_outlined,
+                      'data': '${cubit.forecastModel!.current?.uv}'
+                    },
+
+                     */
+                  ].map((element) {
+                    return Container(
+                      padding: EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(15),
+                        color: Color(0xffEEF0F3).withValues(alpha: 0.9),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Icon(element['icon'] as IconData, color: iconColor,),
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(element['title'].toString()),
+                              Row(
+                                children: [
+                                  Text(
+                                    '${element['value']}',
+                                    style: TextStyle(fontWeight: FontWeight.bold),
+                                    textDirection: ui.TextDirection.ltr,
+                                  ),
+                                  Text(' '),
+                                  Text(
+                                    '${element['unit']}',
+                                    textDirection: ui.TextDirection.ltr,
+                                  ),
+                                ],
+                              ),
+                              if (element['subtitle']?.toString().isNotEmpty ?? false)
+                                Text(element['subtitle'].toString())
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  }).toList(),
                 ),
                 BlocBuilder<BannerAdCubit, BannerAdState>(
                   builder: (context, state) {
@@ -260,6 +342,89 @@ class HomeScreen extends StatelessWidget {
                     }
                     return const SizedBox();
                   },
+                ),
+                const SizedBox(height: 15,),
+                Container(
+                  padding: EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(15),
+                    color: Color(0xffEEF0F3).withValues(alpha: 0.9),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Sun & moon'),
+                      SizedBox(height: 5,),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Text('Sunrise '),
+                              Text(
+                                DateFormat('H:mm').format(DateFormat('hh:mm a').parse(cubit.forecastModel!.forecast?.forecastday![0].astro!.sunrise ?? '00:00')),
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold
+                                ),
+                              )
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Text("Sunset "),
+                              Text(
+                                DateFormat('H:mm').format(DateFormat('hh:mm a').parse(cubit.forecastModel!.forecast?.forecastday![0].astro!.sunset ?? '00:00')),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold
+                                ),
+                              )
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Text("Day "),
+                              Text(
+                                 getDiffDate(
+                                  DateFormat('H:mm a').parse(cubit.forecastModel!.forecast?.forecastday![0].astro!.sunrise ?? '00:00'),
+                                  DateFormat('H:mm a').parse(cubit.forecastModel!.forecast?.forecastday![0].astro!.sunset ?? '00:00')),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold
+                                ),
+                              ),
+                            ],
+                          ),
+
+                        ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Text('Moonrise '),
+                              Text(
+                                DateFormat('H:mm').format(DateFormat('hh:mm a').parse(cubit.forecastModel!.forecast?.forecastday![0].astro!.moonrise ?? '00:00')),
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold
+                                ),
+                              )
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Text("Moonset "),
+                              Text(
+                                DateFormat('H:mm').format(DateFormat('hh:mm a').parse(cubit.forecastModel!.forecast?.forecastday![0].astro!.moonset ?? '00:00')),
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold
+                                ),
+                              )
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 15,),
                 defaultCard(
@@ -287,7 +452,9 @@ class HomeScreen extends StatelessWidget {
                                   Text(
                                     '${cubit.forecastModel!.forecast!.forecastday!.length} ${appLocalizations.days}',
                                     style: TextStyle(
-                                        color: textColor
+                                      color: textColor,
+                                      decoration: TextDecoration.underline,
+                                      decorationColor: textColor,
                                     ),
                                   ),
                                   const SizedBox(width: 5,),
@@ -312,41 +479,48 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget buildListForecastBody({required List list}) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-    decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.75),
-      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(5)),
-    ),
-    child: Column(
-      children: [
-        SizedBox(
-          height: 120,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemBuilder: (context, index) => buildItemForecastBody(
-              icon: list[index].condition.icon,
-              time: DateFormat("HH:mm").format(DateFormat("yyyy-MM-dd HH:mm").parse(list[index].time)),
-              temp: HelperUnits.getTemp(
-                tempC: list[index].tempC,
-                tempF: list[index].tempF
-              )
-            ),
-            separatorBuilder: (context, index) => Container(
-              width: 1,
-              color: Colors.grey,
-            ),
-            itemCount: list.length
-          ),
+  String getDiffDate(DateTime start, DateTime end) {
+    Duration difference = end.difference(start);
+    final hours = difference.inHours;
+    final minutes = difference.inMinutes.remainder(60);
+    return '${hours}h:${minutes}m';
+  }
+
+  Widget buildListForecastBody({required List list}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(
+        color: const Color(0xFFEEF0F3).withValues(alpha: 0.9),
+        borderRadius: const BorderRadius.vertical(
+          bottom: Radius.circular(15),
         ),
-      ],
-    ),
-  );
+      ),
+      child: Row(
+        children: List.generate(list.length, (index) {
+          final item = list[index];
+          return Expanded(
+            child: buildItemForecastBody(
+              icon: item.condition.icon,
+              time: DateFormat('HH').format(
+                DateTime.parse(item.time),
+              ),
+              temp: HelperUnits.getTemp(
+                tempC: item.tempC,
+                tempF: item.tempF,
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
 
   Widget buildItemForecastBody({required String icon, required String time, required String temp}) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 2),
     child: Column(
       children: [
+        Text("${time}h"),
+        const SizedBox(height: 5,),
         Image(
           fit: BoxFit.cover,
           image: NetworkImage(
@@ -355,16 +529,10 @@ class HomeScreen extends StatelessWidget {
           height: 50,
           width: 50,
         ),
-        Text(time, style: const TextStyle(color: Colors.grey),),
         const SizedBox(height: 5,),
         Text(
-          temp,
-          textDirection: ui.TextDirection.ltr,
-          style: const TextStyle(
-            fontWeight: FontWeight.w700,
-            fontFamily: 'Caveat',
-            fontSize: 18
-          ),
+            temp,
+            textDirection: ui.TextDirection.ltr
         ),
       ],
     ),
@@ -373,8 +541,8 @@ class HomeScreen extends StatelessWidget {
   Widget buildListDailyForecastBody({required List list}) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
     decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.75),
-      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(5)),
+      color: const Color(0xFFEEF0F3).withValues(alpha: 0.9),
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(15)),
     ),
     child: ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
@@ -391,28 +559,11 @@ class HomeScreen extends StatelessWidget {
                 Image(
                   image: NetworkImage('https:${list[index].day.condition.icon}'),
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      HelperUnits.getTemp(
-                        tempC: list[index].day.avgtempC,
-                        tempF: list[index].day.avgtempF
-                      ),
-                      textDirection: ui.TextDirection.ltr,
-                      style: const TextStyle(
-                        fontFamily: 'Caveat',
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold
-                      ),
-                    ),
-                    Text(list[index].day.condition.text,
-                      style: TextStyle(
-                        color: textColor,
-                        fontWeight: FontWeight.w500
-                      ),
-                    )
-                  ],
+                Text(list[index].day.condition.text,
+                  style: TextStyle(
+                      color: textColor,
+                      fontWeight: FontWeight.w500
+                  ),
                 ),
                 const Spacer(),
                 Text(
@@ -421,15 +572,13 @@ class HomeScreen extends StatelessWidget {
                         tempC: list[index].day.mintempC,
                         tempF: list[index].day.mintempF),
                   style: const TextStyle(
-                    fontFamily: 'Caveat',
-                    fontSize: 18,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold
                 ),),
                 const Text(
                   ' - ',
                   style: TextStyle(
-                      fontFamily: 'Caveat',
-                      fontSize: 18,
+                      fontSize: 14,
                       fontWeight: FontWeight.bold
                   ),
                 ),
@@ -439,8 +588,7 @@ class HomeScreen extends StatelessWidget {
                       tempC: list[index].day.maxtempC,
                       tempF: list[index].day.maxtempF),
                  style: const TextStyle(
-                    fontFamily: 'Caveat',
-                    fontSize: 18,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold
                 ),),
 
@@ -449,14 +597,9 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      separatorBuilder: (context, index) => Container(
-        width: double.infinity,
-        height: 1,
-        color: Colors.grey[400],
-      ),
+      separatorBuilder: (context, index) => separator(),
       itemCount: list.length
     ),
   );
-
 
 }

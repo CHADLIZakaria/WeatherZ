@@ -18,7 +18,6 @@ import 'package:weather/shared/network/local/cache_helper.dart';
 import 'package:weather/shared/network/remote/dio_helper_custom.dart';
 import 'layouts/cubit/cubit.dart';
 
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   MobileAds.instance.initialize();
@@ -70,7 +69,7 @@ class MyApp extends StatelessWidget {
               ],
               locale: Locale(cubit.params[ID_LANG].toString()),
               theme: ThemeData(
-                  fontFamily: 'OpenSans',
+                  fontFamily: 'Inter',
                   textTheme: const TextTheme(
                       labelMedium: TextStyle(color: Colors.white)
                   )

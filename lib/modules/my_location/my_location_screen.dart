@@ -38,8 +38,8 @@ class MyLocationScreen extends StatelessWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(5)),
-                      color: Colors.white.withValues(alpha: 0.75),
+                      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(15)),
+                      color: const Color(0xFFEEF0F3).withValues(alpha: 0.9),
                     ),
                     height: 100,
                     child: Center(

@@ -31,15 +31,24 @@ class SearchScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10,),
               if(cubit.searchModel != null)
-                Expanded(
+                Container(
+                  constraints: const BoxConstraints(
+                    maxHeight: 400,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(15),
+                    color: Color(0xffEEF0F3).withValues(alpha: 0.9),
+                  ),
                   child: ListView.separated(
+                    shrinkWrap: true,
                     itemBuilder: (BuildContext context, int index) {
-                      return buildLocationComponent(model: cubit.searchModel![index],context: context, isLast: false);
+                      return Container(
+                          child: buildLocationComponent(model: cubit.searchModel![index],context: context, isLast: false));
                     },
                     itemCount: cubit.searchModel!.length,
-                    separatorBuilder: (BuildContext context, int index) => Container(height: 1,color: Colors.grey,),
+                    separatorBuilder: (context, index) => separator(),
                   ),
-                ),
+                )
             ],
           ),
         );

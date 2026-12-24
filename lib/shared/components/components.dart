@@ -66,11 +66,6 @@ Widget buildLocationComponent({required SearchModel model, required BuildContext
   AppLocalizations appLocalizations = AppLocalizations.of(context)!;
   return Container(
     padding: const EdgeInsets.all(10),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.vertical(bottom: Radius.circular(isLast ? 5: 0)),
-      color: Colors.white.withValues(alpha: 0.75),
-    ),
-    height: 100,
     child: Column(
       children: [
         Row(
@@ -81,11 +76,11 @@ Widget buildLocationComponent({required SearchModel model, required BuildContext
               children: [
                 Row(
                   children: [
-                    Text(model.name!),
+                    Text(model.name!, style: TextStyle(fontWeight: FontWeight.bold),),
                     if(model.region!.isNotEmpty) Text(', ${model.region!}'),
                   ],
                 ),
-                Text(model.country!),
+                Text('${model.country!} · ${model.lat!} ${model.lon!}'),
               ],
             ),
             Row(
@@ -96,28 +91,35 @@ Widget buildLocationComponent({required SearchModel model, required BuildContext
                   },
                   icon: Icon(
                     WeatherCubit.get(context).myLocation.compareTo(model) == 0 ?
-                    CupertinoIcons.home: CupertinoIcons.location_solid, color: Colors.black,),
+                    CupertinoIcons.home: CupertinoIcons.pin, color: Colors.black,),
+                    style: IconButton.styleFrom(
+                      backgroundColor: Color(0xffDCE1EA),
+                      foregroundColor: Colors.white,
+                      shape: CircleBorder(),
+                      padding: EdgeInsets.all(12),
+                    ),
                 ),
                 if(WeatherCubit.get(context).myLocation.compareTo(model) != 0)
-                  IconButton(
-                    onPressed: () {
-                      WeatherCubit.get(context).toggleFavorites(myFavorite: model);
-                    },
-                    icon: WeatherCubit.get(context).myFavorites.contains(model) ?
-                    const Icon(CupertinoIcons.heart_fill, color: Colors.red,):const Icon(CupertinoIcons.heart),
+                  Row(
+                    children: [
+                      SizedBox(width: 10,),
+                      IconButton(
+                        onPressed: () {
+                          WeatherCubit.get(context).toggleFavorites(myFavorite: model);
+                        },
+                        icon: WeatherCubit.get(context).myFavorites.contains(model) ?
+                        const Icon(CupertinoIcons.heart_fill, color: Colors.red,):const Icon(CupertinoIcons.heart, color: Colors.black,),
+                        style: IconButton.styleFrom(
+                          backgroundColor: Color(0xffDCE1EA),
+                          foregroundColor: Colors.white,
+                          shape: CircleBorder(),
+                          padding: EdgeInsets.all(12),
+                        ),
+                      ),
+                    ],
                   ),
               ],
             ),
-          ],
-        ),
-        const SizedBox(height: 10,),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text('${appLocalizations.latitude}: ${model.lat!}'),
-            const SizedBox(width: 20,),
-            Text('${appLocalizations.longitude}: ${model.lon!}'),
           ],
         ),
       ],
@@ -125,18 +127,14 @@ Widget buildLocationComponent({required SearchModel model, required BuildContext
   );
 }
 
-
 Widget defaultCard({required Widget header, required Widget body}) => Column(
   children: [
     Container(
       width: double.infinity,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: const Color(0xffF8F8F8).withValues(alpha: 0.8),
-        border: const Border(
-          bottom: BorderSide(color: Color(0xffCCCCCC), width: 1),
-        ),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(5)),
+        color: const Color(0x00eef0f3).withValues(alpha: 0.9),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
       ),
       child: header,
     ),
@@ -150,4 +148,22 @@ Widget card({required Widget widget}) => Container(
     color: Colors.white.withValues(alpha: 0.75),
   ),
   child: widget,
+);
+
+Widget separator() =>  LayoutBuilder(
+  builder: (context, constraints) {
+    return Column(
+      children: [
+        const SizedBox(height: 5),
+        Center(
+          child: Container(
+            width: constraints.maxWidth * 0.75,
+            height: 1,
+            color: const Color(0xffC5CAD6),
+          ),
+        ),
+        const SizedBox(height: 5),
+      ],
+    );
+  },
 );

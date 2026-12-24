@@ -133,11 +133,29 @@ abstract class AppLocalizations {
   /// **'Rainfall'**
   String get rainfall;
 
+  /// No description provided for @rain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get rain;
+
   /// A sudden, brief increase in wind speed
   ///
   /// In en, this message translates to:
   /// **'Wind Gust'**
   String get wind_gust;
+
+  /// No description provided for @dew_point.
+  ///
+  /// In en, this message translates to:
+  /// **'Dew point'**
+  String get dew_point;
+
+  /// No description provided for @gusts.
+  ///
+  /// In en, this message translates to:
+  /// **'Gusts'**
+  String get gusts;
 
   /// The amount of water vapor present in the air
   ///
