@@ -3,7 +3,7 @@ description: "WeatherZ  App"
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.3+3
+version: 1.0.9+11
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -46,3 +46,13 @@ flutter:
     - family: Caveat
       fonts:
         - asset: assets/fonts/Caveat-Regular.ttf
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700

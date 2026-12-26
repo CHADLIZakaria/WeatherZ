@@ -11,10 +11,9 @@ class BannerAdCubit extends Cubit<BannerAdState> {
   BannerAd? get bannerAd => _bannerAd;
 
   Future<void> loadBannerAd(BuildContext context) async {
+    final width = MediaQuery.of(context).size.width.truncate();
     final AnchoredAdaptiveBannerAdSize? adSize =
-    await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
-      MediaQuery.of(context).size.width.truncate(),
-    );
+        await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
 
     if (adSize == null) {
       emit(BannerAdError('Failed to get adaptive banner size.'));

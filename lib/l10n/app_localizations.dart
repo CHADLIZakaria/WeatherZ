@@ -97,6 +97,168 @@ abstract class AppLocalizations {
     Locale('fr')
   ];
 
+  /// No description provided for @network_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the weather. Check your connection and try again.'**
+  String get network_error;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @show_weather.
+  ///
+  /// In en, this message translates to:
+  /// **'Show weather'**
+  String get show_weather;
+
+  /// No description provided for @toggle_favorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or remove favorite'**
+  String get toggle_favorite;
+
+  /// No description provided for @air_quality.
+  ///
+  /// In en, this message translates to:
+  /// **'Air quality'**
+  String get air_quality;
+
+  /// No description provided for @moon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get moon;
+
+  /// No description provided for @results_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{1 result} other{{count} results}}'**
+  String results_count(int count);
+
+  /// No description provided for @moon_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New Moon'**
+  String get moon_new;
+
+  /// No description provided for @moon_waxing_crescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Waxing Crescent'**
+  String get moon_waxing_crescent;
+
+  /// No description provided for @moon_first_quarter.
+  ///
+  /// In en, this message translates to:
+  /// **'First Quarter'**
+  String get moon_first_quarter;
+
+  /// No description provided for @moon_waxing_gibbous.
+  ///
+  /// In en, this message translates to:
+  /// **'Waxing Gibbous'**
+  String get moon_waxing_gibbous;
+
+  /// No description provided for @moon_full.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Moon'**
+  String get moon_full;
+
+  /// No description provided for @moon_waning_gibbous.
+  ///
+  /// In en, this message translates to:
+  /// **'Waning Gibbous'**
+  String get moon_waning_gibbous;
+
+  /// No description provided for @moon_last_quarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Quarter'**
+  String get moon_last_quarter;
+
+  /// No description provided for @moon_waning_crescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Waning Crescent'**
+  String get moon_waning_crescent;
+
+  /// No description provided for @aq_good.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get aq_good;
+
+  /// No description provided for @aq_moderate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get aq_moderate;
+
+  /// No description provided for @aq_sensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unhealthy for sensitive groups'**
+  String get aq_sensitive;
+
+  /// No description provided for @aq_unhealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Unhealthy'**
+  String get aq_unhealthy;
+
+  /// No description provided for @aq_very_unhealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Very unhealthy'**
+  String get aq_very_unhealthy;
+
+  /// No description provided for @aq_hazardous.
+  ///
+  /// In en, this message translates to:
+  /// **'Hazardous'**
+  String get aq_hazardous;
+
+  /// Duration written as hours and minutes
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String hours_minutes(int hours, int minutes);
+
+  /// No description provided for @sun_and_moon.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun & moon'**
+  String get sun_and_moon;
+
+  /// No description provided for @max.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get max;
+
+  /// No description provided for @min.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get min;
+
+  /// No description provided for @day_length.
+  ///
+  /// In en, this message translates to:
+  /// **'Day length'**
+  String get day_length;
+
+  /// No description provided for @direction_short.
+  ///
+  /// In en, this message translates to:
+  /// **'Dir.'**
+  String get direction_short;
+
   /// The movement of air in the atmosphere
   ///
   /// In en, this message translates to:
@@ -133,11 +295,29 @@ abstract class AppLocalizations {
   /// **'Rainfall'**
   String get rainfall;
 
+  /// No description provided for @rain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get rain;
+
   /// A sudden, brief increase in wind speed
   ///
   /// In en, this message translates to:
   /// **'Wind Gust'**
   String get wind_gust;
+
+  /// No description provided for @dew_point.
+  ///
+  /// In en, this message translates to:
+  /// **'Dew point'**
+  String get dew_point;
+
+  /// No description provided for @gusts.
+  ///
+  /// In en, this message translates to:
+  /// **'Gusts'**
+  String get gusts;
 
   /// The amount of water vapor present in the air
   ///

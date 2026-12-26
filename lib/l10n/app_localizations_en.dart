@@ -9,6 +9,99 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get network_error =>
+      'Could not load the weather. Check your connection and try again.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get show_weather => 'Show weather';
+
+  @override
+  String get toggle_favorite => 'Add or remove favorite';
+
+  @override
+  String get air_quality => 'Air quality';
+
+  @override
+  String get moon => 'Moon';
+
+  @override
+  String results_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+      zero: 'No results',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moon_new => 'New Moon';
+
+  @override
+  String get moon_waxing_crescent => 'Waxing Crescent';
+
+  @override
+  String get moon_first_quarter => 'First Quarter';
+
+  @override
+  String get moon_waxing_gibbous => 'Waxing Gibbous';
+
+  @override
+  String get moon_full => 'Full Moon';
+
+  @override
+  String get moon_waning_gibbous => 'Waning Gibbous';
+
+  @override
+  String get moon_last_quarter => 'Last Quarter';
+
+  @override
+  String get moon_waning_crescent => 'Waning Crescent';
+
+  @override
+  String get aq_good => 'Good';
+
+  @override
+  String get aq_moderate => 'Moderate';
+
+  @override
+  String get aq_sensitive => 'Unhealthy for sensitive groups';
+
+  @override
+  String get aq_unhealthy => 'Unhealthy';
+
+  @override
+  String get aq_very_unhealthy => 'Very unhealthy';
+
+  @override
+  String get aq_hazardous => 'Hazardous';
+
+  @override
+  String hours_minutes(int hours, int minutes) {
+    return '${hours}h ${minutes}m';
+  }
+
+  @override
+  String get sun_and_moon => 'Sun & moon';
+
+  @override
+  String get max => 'Max';
+
+  @override
+  String get min => 'Min';
+
+  @override
+  String get day_length => 'Day length';
+
+  @override
+  String get direction_short => 'Dir.';
+
+  @override
   String get wind => 'Wind';
 
   @override
@@ -27,7 +120,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rainfall => 'Rainfall';
 
   @override
+  String get rain => 'Rain';
+
+  @override
   String get wind_gust => 'Wind Gust';
+
+  @override
+  String get dew_point => 'Dew point';
+
+  @override
+  String get gusts => 'Gusts';
 
   @override
   String get humidity => 'Humidity';

@@ -1,4 +1,3 @@
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -18,7 +17,7 @@ class DailyForecast extends StatelessWidget {
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
-  final PageController _pageController =  PageController();
+  final PageController _pageController = PageController();
 
   @override
   Widget build(BuildContext context) {
@@ -26,402 +25,256 @@ class DailyForecast extends StatelessWidget {
     return BlocProvider(
       create: (BuildContext context) => PageCubit(),
       child: BlocConsumer<PageCubit, int>(
-        listener: (BuildContext context, int state) {  },
+        listener: (BuildContext context, int state) {},
         builder: (BuildContext context, int pageIndex) {
           PageCubit cubit = BlocProvider.of(context);
           return Scaffold(
-              key: scaffoldKey,
-              body: Container(
-                  decoration: BoxDecoration(
-                      image: DecorationImage(
-                          image: AssetImage(isDay ?
-                          'assets/images/background_day.jpeg': 'assets/images/background_night.jpg'),
-                          fit: BoxFit.cover,
-                          opacity: .9
-                      )
-                  ),
-                  child: Container(
-                      color: Colors.white.withValues(alpha: .7),
-                      child: SafeArea(
-                          child: SingleChildScrollView(
-                            physics: const BouncingScrollPhysics(),
-                            child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(vertical: 5),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.max,
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      children: [
-                                        MaterialButton(
-                                          minWidth: 10,
-                                          onPressed: () {
-                                            Navigator.pop(context);
-                                          },
-                                          child: const Icon(Icons.chevron_left, size: 30,),
-                                        ),
-                                        Text(
-                                          appLocalizations.next_x_days(dailyForecast.length),
-                                          style: const TextStyle(fontSize: 18),)
-                                      ],
-                                    ),
-                                  ),
-                                  Divider(color: Colors.grey[400],),
-                                  const SizedBox(height: 10,),
-                                  Container(
-                                    padding: const EdgeInsets.all(8),
-                                    height: 65,
-                                    child: ListView.separated(
-                                      scrollDirection: Axis.horizontal,
-                                      itemBuilder: (itemBuilder, index) => OutlinedButton(
-                                        style: OutlinedButton.styleFrom(
-                                          side: BorderSide(color: textColor, width: index == pageIndex ? 0:1),
-                                          foregroundColor: index == pageIndex ?  Colors.white : textColor,
-                                          backgroundColor: index == pageIndex ? textColor : Colors.transparent,
-                                          shape: const RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.all(Radius.circular(5)),
-                                          ),
-                                        ),
-                                        onPressed: () {
-                                          cubit.changePage(index);
-                                          _pageController.animateToPage(
-                                            index,
-                                            duration: const Duration(milliseconds: 400),
-                                            curve: Curves.fastOutSlowIn,
-                                          );
-                                        },
-                                        child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              DateFormat("EEEE", HelperUnits.dayFormat()).format(DateFormat("yyyy-MM-dd").parse(dailyForecast[index].date!)),
-                                              style: const TextStyle(fontWeight: FontWeight.bold),
-                                            ),
-                                            Text(
-                                              DateFormat("dd/MM").format(DateFormat("yyyy-MM-dd").parse(dailyForecast[index].date!)),
-                                              style: const TextStyle(fontWeight: FontWeight.bold),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      separatorBuilder: (BuildContext context, int index) => Container(
-                                        width: 10,
-                                      ),
-                                      itemCount: dailyForecast.length,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    height: MediaQuery.of(context).size.height,
-                                    child: PageView.builder(
-                                      controller: _pageController,
-                                      itemCount: dailyForecast.length,
-                                      itemBuilder: (context, index) {
-                                        return buildDayWidget(model: dailyForecast[index], context: context);
-                                      },
-                                      onPageChanged: (index) {
-                                        cubit.changePage(index);
-                                        _pageController.animateToPage(
-                                          index,
-                                          duration: const Duration(milliseconds: 400),
-                                          curve: Curves.fastOutSlowIn,
-                                        );
-                                      },
-                                    ),
-                                  )
-                                ]
+            key: scaffoldKey,
+            body: Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage(isDay
+                      ? 'assets/images/background_day.jpeg'
+                      : 'assets/images/background_night.jpg'),
+                  fit: BoxFit.cover,
+                  opacity: .9,
+                ),
+              ),
+              child: SafeArea(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5),
+                        child: Row(
+                          children: [
+                            IconButton(
+                              onPressed: () => Navigator.pop(context),
+                              icon: const Icon(Icons.chevron_left, size: 30),
                             ),
-                          )
-                      )
-                  )
-              )
+                            Text(
+                              appLocalizations.next_x_days(dailyForecast.length),
+                              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                            ),
+                          ],
+                        ),
+                      ),
+                      // Day chips: filled when selected, outlined otherwise.
+                      SizedBox(
+                        height: 64,
+                        child: ListView.separated(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          scrollDirection: Axis.horizontal,
+                          itemCount: dailyForecast.length,
+                          separatorBuilder: (context, index) => const SizedBox(width: 8),
+                          itemBuilder: (context, index) {
+                            final selected = index == pageIndex;
+                            return SizedBox(
+                              width: 92,
+                              child: OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  side: BorderSide(color: iconColor),
+                                  foregroundColor: selected ? Colors.white : iconColor,
+                                  backgroundColor: selected ? iconColor : Colors.white.withValues(alpha: 0.7),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                ),
+                                onPressed: () {
+                                  cubit.changePage(index);
+                                  _pageController.animateToPage(
+                                    index,
+                                    duration: const Duration(milliseconds: 400),
+                                    curve: Curves.fastOutSlowIn,
+                                  );
+                                },
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      DateFormat("EEE", HelperUnits.dayFormat()).format(DateFormat("yyyy-MM-dd").parse(dailyForecast[index].date!)),
+                                      style: const TextStyle(fontWeight: FontWeight.bold),
+                                    ),
+                                    Text(
+                                      DateFormat("dd/MM").format(DateFormat("yyyy-MM-dd").parse(dailyForecast[index].date!)),
+                                      style: const TextStyle(fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height - 170,
+                        child: PageView.builder(
+                          controller: _pageController,
+                          itemCount: dailyForecast.length,
+                          itemBuilder: (context, index) =>
+                              buildDayWidget(model: dailyForecast[index], context: context),
+                          onPageChanged: (index) {
+                            cubit.changePage(index);
+                            _pageController.animateToPage(
+                              index,
+                              duration: const Duration(milliseconds: 400),
+                              curve: Curves.fastOutSlowIn,
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           );
         },
-      )
+      ),
     );
   }
 
   Widget buildDayWidget({required Forecastday model, required BuildContext context}) {
     AppLocalizations appLocalizations = AppLocalizations.of(context)!;
-    return  Padding(
-      padding: const EdgeInsets.all(8.0),
+    final day = model.day!;
+    final astro = model.astro!;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(12),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image(
-                image: NetworkImage('https:${model.day!.condition!.icon}'),
-              ),
-              const SizedBox(width: 20,),
-              Column(
-                children: [
-                  Text(
-                    HelperUnits.getTemp(tempC: model.day!.avgtempC!, tempF: model.day!.avgtempF!),
-                    style: TextStyle(
-                      fontFamily: 'Caveat',
-                      color: textColor,
-                      fontSize: 60,
-                      fontStyle: FontStyle.italic,
-                      fontWeight: FontWeight.bold
-                    ),
-                    textDirection: ui.TextDirection.ltr,
-                  ),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(height: 20,),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Text(
-                HelperUnits.getTemp(tempC: model.day!.mintempC!, tempF: model.day!.mintempF!),
-                textDirection: ui.TextDirection.ltr,
-                style: TextStyle(
-                    fontSize: 25,
-                    fontFamily: 'Caveat',
-                    fontStyle: FontStyle.italic,
-                    fontWeight: FontWeight.bold,
-                    color: textColor,
-                ),),
-              Text(' - ',
-                style: TextStyle(
-                    color: textColor,
-                    fontSize: 25,
-                    fontFamily: 'Caveat',
-                    fontStyle: FontStyle.italic,
-                    fontWeight: FontWeight.bold
-                ),),
-              Text(
-                HelperUnits.getTemp(tempC: model.day!.maxtempC!, tempF: model.day!.maxtempF!),
-                textDirection: ui.TextDirection.ltr,
-                style: TextStyle(
-                    color: textColor,
-                    fontSize: 25,
-                    fontFamily: 'Caveat',
-                    fontStyle: FontStyle.italic,
-                    fontWeight: FontWeight.bold,
-                ),),
-              const Spacer(),
-              Text(model.day!.condition!.text!,
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
-                  color: textColor,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-            ],
-          ),
-          const Divider(),
-          Row(
-            children: [
-              Icon(CupertinoIcons.wind, color: iconColor,),
-              const SizedBox(width: 5,),
-              Text(appLocalizations.maximum_wind, style: textStyle,),
-              const Spacer(),
-              Text(
-                HelperUnits.getWind(
-                  windMh: model.day!.maxwindMph!,
-                  windKmh: model.day!.maxwindKph!,
-                ),
-                style: valueTextStyle,
-                textDirection: ui.TextDirection.ltr,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10,),
-          Row(
-            children: [
-              Icon(CupertinoIcons.umbrella, color: iconColor,),
-              const SizedBox(width: 5,),
-              Text(appLocalizations.total_precipitation, style: textStyle,),
-              const Spacer(),
-              Text(
-                HelperUnits.getPrecipitation(
-                  precipitationMm: model.day!.totalprecipMm!,
-                  precipitationIn: model.day!.totalprecipIn!,
-                ),
-                style: valueTextStyle,
-                textDirection: ui.TextDirection.ltr,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10,),
-          Row(
-            children: [
-              Icon(CupertinoIcons.snow, color: iconColor,),
-              const SizedBox(width: 5,),
-              Text(appLocalizations.total_snowfall, style: textStyle,),
-              const Spacer(),
-              Text(
-                '${model.day!.totalsnowCm} cm',
-                style: valueTextStyle,
-                textDirection: ui.TextDirection.ltr,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10,),
-          Row(
-            children: [
-              Icon(CupertinoIcons.thermometer, color: iconColor,),
-              const SizedBox(width: 5,),
-              Text(appLocalizations.average_humidity, style: textStyle,),
-              const Spacer(),
-              Text(
-                '${model.day!.avghumidity} %',
-                style: valueTextStyle,
-                textDirection: ui.TextDirection.ltr,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10,),
-          Row(
-            children: [
-              Icon(CupertinoIcons.question_circle, color: iconColor,),
-              const SizedBox(width: 5,),
-              Text(appLocalizations.will_it_rain, style: textStyle,),
-              const Spacer(),
-              Text(
-                HelperUnits.getStringBool(context: context, status: model.day!.dailyWillItRain),
-                style: valueTextStyle,
-                textDirection: ui.TextDirection.ltr,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10,),
-          Row(
-            children: [
-              Icon(CupertinoIcons.cloud_rain, color: iconColor,),
-              const SizedBox(width: 5,),
-              Text(appLocalizations.rain_chance, style: textStyle,),
-              const Spacer(),
-              Text(
-                '${model.day!.dailyChanceOfRain} %',
-                style: valueTextStyle,
-                textDirection: ui.TextDirection.ltr,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10,),
-          Row(
-            children: [
-              Icon(CupertinoIcons.question_circle, color: iconColor,),
-              const SizedBox(width: 5,),
-              Text(appLocalizations.will_it_snow, style: textStyle,),
-              const Spacer(),
-              Text(
-                HelperUnits.getStringBool(context: context, status: model.day!.dailyWillItSnow),
-                style: valueTextStyle,
-                textDirection: ui.TextDirection.ltr,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10,),
-          Row(
-            children: [
-              Icon(Icons.percent, color: iconColor,),
-              const SizedBox(width: 5,),
-              Text(appLocalizations.snow_chance, style: textStyle,),
-              const Spacer(),
-              Text(
-                '${model.day!.dailyChanceOfSnow} %',
-                style: valueTextStyle,
-                textDirection: ui.TextDirection.ltr,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10,),
-          Row(
-            children: [
-              Icon(Icons.wb_sunny_outlined, color: iconColor,),
-              const SizedBox(width: 12,),
-              Text(appLocalizations.uv, style: textStyle,),
-              const Spacer(),
-              Text(
-                '${model.day!.uv}',
-                style: valueTextStyle,
-                textDirection: ui.TextDirection.ltr,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10,),
-          Column(
-            children: [
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Expanded(
-                    child: Row(
-                      children: [
-                        Icon(CupertinoIcons.sun_max, color: Colors.yellowAccent, size: 38,),
-                      ],
-                    ),
-                  ),
-                  Expanded(child: Row(
+          // Hero card: condition, average temperature and the day's range.
+          _card(
+            child: Row(
+              children: [
+                Image(image: NetworkImage('https:${day.condition!.icon}'), width: 72, height: 72),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(CupertinoIcons.moon_circle, color: Colors.grey, size: 38,),
+                      Text(
+                        HelperUnits.getTemp(tempC: day.avgtempC!, tempF: day.avgtempF!),
+                        textDirection: ui.TextDirection.ltr,
+                        style: TextStyle(fontSize: 44, fontWeight: FontWeight.w600, color: textColor),
+                      ),
+                      Text(day.condition!.text!, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${HelperUnits.getTemp(tempC: day.mintempC!, tempF: day.mintempF!)} – '
+                        '${HelperUnits.getTemp(tempC: day.maxtempC!, tempF: day.maxtempF!)}',
+                        textDirection: ui.TextDirection.ltr,
+                        style: textStyle,
+                      ),
                     ],
-                  )),
-                ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 2,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            childAspectRatio: 2.1,
+            children: [
+              _tile(
+                appLocalizations.maximum_wind,
+                HelperUnits.getWind(windKmh: day.maxwindKph!, windMh: day.maxwindMph!),
               ),
-              const SizedBox(height: 20,),
-              Row(
-                children: [
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(appLocalizations.sunrise, style: textStyle,),
-                        Text(DateFormat("HH:mm").format(DateFormat("hh:mm a").parse(model.astro!.sunrise!)), style: valueTextStyle,),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 20,),
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(appLocalizations.moonrise, style: textStyle,),
-                        Text(DateFormat("HH:mm").format(DateFormat("hh:mm a").parse(model.astro!.moonrise!)), style: valueTextStyle,),
-                      ],
-                    ),
-                  ),
-                ],
+              _tile(
+                appLocalizations.average_humidity,
+                '${day.avghumidity} %',
               ),
-              const SizedBox(height: 20,),
-              Row(
-                children: [
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(appLocalizations.sunset, style: textStyle,),
-                        Text(DateFormat("HH:mm").format(DateFormat("hh:mm a").parse(model.astro!.sunrise!)), style: valueTextStyle,),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 20,),
-
-                  Expanded(
-                    child:  model.astro!.moonset! == 'No moonset'?
-                    Container():
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(appLocalizations.moonset, style: textStyle,),
-                        Text(DateFormat("HH:mm").format(DateFormat("hh:mm a").parse(model.astro!.moonset!)), style: valueTextStyle,),
-                      ],
-                    ),
-                  ),
-                ],
-              )
+              _tile(
+                appLocalizations.total_precipitation,
+                HelperUnits.getPrecipitation(precipitationMm: day.totalprecipMm!, precipitationIn: day.totalprecipIn!),
+                subtitle: '${appLocalizations.will_it_rain}: '
+                    '${HelperUnits.getStringBool(context: context, status: day.dailyWillItRain)} · '
+                    '${day.dailyChanceOfRain} %',
+              ),
+              _tile(
+                appLocalizations.total_snowfall,
+                '${day.totalsnowCm} cm',
+                subtitle: '${appLocalizations.will_it_snow}: '
+                    '${HelperUnits.getStringBool(context: context, status: day.dailyWillItSnow)} · '
+                    '${day.dailyChanceOfSnow} %',
+              ),
+              _tile(appLocalizations.uv, '${day.uv}'),
             ],
+          ),
+          const SizedBox(height: 10),
+          // Sun & moon card.
+          _card(
+            child: Column(
+              children: [
+                _row(appLocalizations.sunrise, _time(astro.sunrise), appLocalizations.sunset, _time(astro.sunset)),
+                const SizedBox(height: 10),
+                _row(
+                  appLocalizations.moonrise,
+                  _time(astro.moonrise),
+                  appLocalizations.moonset,
+                  astro.moonset == 'No moonset' ? '—' : _time(astro.moonset),
+                ),
+              ],
+            ),
           ),
         ],
       ),
     );
+  }
+
+  Widget _card({required Widget child}) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: const Color(0xFFEEF0F3).withValues(alpha: 0.9),
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: child,
+      );
+
+  Widget _tile(String title, String value, {String? subtitle}) => _card(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(title, style: textStyle),
+            const SizedBox(height: 4),
+            Text(value, style: valueTextStyle, textDirection: ui.TextDirection.ltr),
+            if (subtitle != null) Text(subtitle, style: textStyle.copyWith(fontSize: 12)),
+          ],
+        ),
+      );
+
+  Widget _row(String leftLabel, String leftValue, String rightLabel, String rightValue) => Row(
+        children: [
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(leftLabel, style: textStyle),
+                Text(leftValue, style: valueTextStyle, textDirection: ui.TextDirection.ltr),
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(rightLabel, style: textStyle),
+                Text(rightValue, style: valueTextStyle, textDirection: ui.TextDirection.ltr),
+              ],
+            ),
+          ),
+        ],
+      );
+
+  String _time(String? value) {
+    if (value == null) return '—';
+    return DateFormat("HH:mm").format(DateFormat("hh:mm a").parse(value));
   }
 }

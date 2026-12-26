@@ -1,4 +1,43 @@
 {
+  "network_error": "Could not load the weather. Check your connection and try again.",
+  "retry": "Retry",
+  "show_weather": "Show weather",
+  "toggle_favorite": "Add or remove favorite",
+  "air_quality": "Air quality",
+  "moon": "Moon",
+  "results_count": "{count, plural, =0{No results} =1{1 result} other{{count} results}}",
+  "moon_new": "New Moon",
+  "moon_waxing_crescent": "Waxing Crescent",
+  "moon_first_quarter": "First Quarter",
+  "moon_waxing_gibbous": "Waxing Gibbous",
+  "moon_full": "Full Moon",
+  "moon_waning_gibbous": "Waning Gibbous",
+  "moon_last_quarter": "Last Quarter",
+  "moon_waning_crescent": "Waning Crescent",
+  "aq_good": "Good",
+  "aq_moderate": "Moderate",
+  "aq_sensitive": "Unhealthy for sensitive groups",
+  "aq_unhealthy": "Unhealthy",
+  "aq_very_unhealthy": "Very unhealthy",
+  "aq_hazardous": "Hazardous",
+  "@results_count": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "hours_minutes": "{hours}h {minutes}m",
+  "@hours_minutes": {
+    "description": "Duration written as hours and minutes",
+    "placeholders": {
+      "hours": {"type": "int"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "sun_and_moon": "Sun & moon",
+  "max": "Max",
+  "min": "Min",
+  "day_length": "Day length",
+  "direction_short": "Dir.",
   "wind": "Wind",
   "@wind": {
     "description": "The movement of air in the atmosphere"
@@ -23,10 +62,13 @@
   "@rainfall": {
     "description": "The amount of rainfall in a specific area over a certain period of time"
   },
+  "rain": "Rain",
   "wind_gust": "Wind Gust",
   "@wind_gust": {
     "description": "A sudden, brief increase in wind speed"
   },
+  "dew_point": "Dew point",
+  "gusts": "Gusts",
   "humidity": "Humidity",
   "@humidity": {
     "description": "The amount of water vapor present in the air"

@@ -9,6 +9,102 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get network_error =>
+      'تعذّر تحميل الطقس. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get show_weather => 'عرض الطقس';
+
+  @override
+  String get toggle_favorite => 'إضافة إلى المفضلة أو إزالتها';
+
+  @override
+  String get air_quality => 'جودة الهواء';
+
+  @override
+  String get moon => 'القمر';
+
+  @override
+  String results_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة',
+      many: '$count نتيجة',
+      few: '$count نتائج',
+      two: 'نتيجتان',
+      one: 'نتيجة واحدة',
+      zero: 'لا توجد نتائج',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moon_new => 'قمر جديد';
+
+  @override
+  String get moon_waxing_crescent => 'هلال متزايد';
+
+  @override
+  String get moon_first_quarter => 'التربيع الأول';
+
+  @override
+  String get moon_waxing_gibbous => 'أحدب متزايد';
+
+  @override
+  String get moon_full => 'بدر';
+
+  @override
+  String get moon_waning_gibbous => 'أحدب متناقص';
+
+  @override
+  String get moon_last_quarter => 'التربيع الأخير';
+
+  @override
+  String get moon_waning_crescent => 'هلال متناقص';
+
+  @override
+  String get aq_good => 'جيد';
+
+  @override
+  String get aq_moderate => 'متوسط';
+
+  @override
+  String get aq_sensitive => 'غير صحي للفئات الحساسة';
+
+  @override
+  String get aq_unhealthy => 'غير صحي';
+
+  @override
+  String get aq_very_unhealthy => 'غير صحي جدًا';
+
+  @override
+  String get aq_hazardous => 'خطير';
+
+  @override
+  String hours_minutes(int hours, int minutes) {
+    return '$hours س $minutes د';
+  }
+
+  @override
+  String get sun_and_moon => 'الشمس والقمر';
+
+  @override
+  String get max => 'الأعلى';
+
+  @override
+  String get min => 'الأدنى';
+
+  @override
+  String get day_length => 'طول النهار';
+
+  @override
+  String get direction_short => 'اتجاه';
+
+  @override
   String get wind => 'الرياح';
 
   @override
@@ -27,7 +123,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rainfall => 'الأمطار';
 
   @override
+  String get rain => 'الأمطار';
+
+  @override
   String get wind_gust => 'زخات الرياح';
+
+  @override
+  String get dew_point => 'نقطة الندى';
+
+  @override
+  String get gusts => 'الهبات';
 
   @override
   String get humidity => 'الرطوبة';

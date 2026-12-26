@@ -74,6 +74,7 @@ class Current {
   dynamic uv;
   dynamic gustMph;
   dynamic gustKph;
+  AirQuality? airQuality;
 
   Current(
       {this.lastUpdatedEpoch,
@@ -126,6 +127,21 @@ class Current {
     uv = json['uv'];
     gustMph = json['gust_mph'];
     gustKph = json['gust_kph'];
+    airQuality = json['air_quality'] != null
+        ? AirQuality.fromJSON(json['air_quality'])
+        : null;
+  }
+}
+
+class AirQuality {
+  dynamic usEpaIndex;
+  dynamic pm25;
+  dynamic pm10;
+
+  AirQuality.fromJSON(Map<String, dynamic> json) {
+    usEpaIndex = json['us-epa-index'];
+    pm25 = json['pm2_5'];
+    pm10 = json['pm10'];
   }
 }
 

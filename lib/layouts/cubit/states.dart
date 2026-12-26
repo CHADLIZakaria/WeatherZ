@@ -24,3 +24,5 @@ class WeatherChangePageViewState extends WeatherStates {}
 
 class WeatherChangeSettingsState extends WeatherStates {}
 
+
+class WeatherRequestErrorState extends WeatherStates {}

@@ -23,7 +23,36 @@ class WeatherLayout extends StatelessWidget {
            {"icon": CupertinoIcons.gear, "title": appLocalizations.settings,},
          ];
          WeatherCubit cubit = WeatherCubit.get(context);
-         return cubit.forecastModel != null ?
+         if (cubit.forecastModel == null) {
+           if (state is WeatherRequestErrorState) {
+             return Scaffold(
+               body: SafeArea(
+                 child: Center(
+                   child: Padding(
+                     padding: const EdgeInsets.all(24),
+                     child: Column(
+                       mainAxisSize: MainAxisSize.min,
+                       children: [
+                         Text(
+                           appLocalizations.network_error,
+                           textAlign: TextAlign.center,
+                           style: TextStyle(color: textColor, fontSize: 16),
+                         ),
+                         const SizedBox(height: 16),
+                         ElevatedButton(
+                           onPressed: cubit.getHomeData,
+                           child: Text(appLocalizations.retry),
+                         ),
+                       ],
+                     ),
+                   ),
+                 ),
+               ),
+             );
+           }
+           return const SplashScreen();
+         }
+         return
            Scaffold(
              extendBody: true,
              floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -92,7 +121,7 @@ class WeatherLayout extends StatelessWidget {
                  ).toList(),
                ),
              ),
-           )) : const SplashScreen();
+           ));
        },
 
      );
