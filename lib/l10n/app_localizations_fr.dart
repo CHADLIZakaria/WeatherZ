@@ -9,6 +9,99 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get network_error =>
+      'Impossible de charger la météo. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get retry => 'Réessayer';
+
+  @override
+  String get show_weather => 'Afficher la météo';
+
+  @override
+  String get toggle_favorite => 'Ajouter ou retirer des favoris';
+
+  @override
+  String get air_quality => 'Qualité de l\'air';
+
+  @override
+  String get moon => 'Lune';
+
+  @override
+  String results_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count résultats',
+      one: '1 résultat',
+      zero: 'Aucun résultat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moon_new => 'Nouvelle lune';
+
+  @override
+  String get moon_waxing_crescent => 'Croissant croissant';
+
+  @override
+  String get moon_first_quarter => 'Premier quartier';
+
+  @override
+  String get moon_waxing_gibbous => 'Gibbeuse croissante';
+
+  @override
+  String get moon_full => 'Pleine lune';
+
+  @override
+  String get moon_waning_gibbous => 'Gibbeuse décroissante';
+
+  @override
+  String get moon_last_quarter => 'Dernier quartier';
+
+  @override
+  String get moon_waning_crescent => 'Croissant décroissant';
+
+  @override
+  String get aq_good => 'Bon';
+
+  @override
+  String get aq_moderate => 'Modéré';
+
+  @override
+  String get aq_sensitive => 'Mauvais pour les groupes sensibles';
+
+  @override
+  String get aq_unhealthy => 'Mauvais';
+
+  @override
+  String get aq_very_unhealthy => 'Très mauvais';
+
+  @override
+  String get aq_hazardous => 'Dangereux';
+
+  @override
+  String hours_minutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get sun_and_moon => 'Soleil et lune';
+
+  @override
+  String get max => 'Max';
+
+  @override
+  String get min => 'Min';
+
+  @override
+  String get day_length => 'Durée du jour';
+
+  @override
+  String get direction_short => 'Dir.';
+
+  @override
   String get wind => 'Vent';
 
   @override
@@ -27,7 +120,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rainfall => 'Pluie';
 
   @override
-  String get rain => 'Rain';
+  String get rain => 'Pluie';
 
   @override
   String get wind_gust => 'Rafale de vent';

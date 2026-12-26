@@ -7,30 +7,31 @@ import 'package:weather/shared/cubit/states.dart';
 import '../network/local/cache_helper.dart';
 
 class AppCubit extends Cubit<AppStates> {
-  AppCubit():super(AppInitialState());
-  late List<Object?> params = [];
+  AppCubit() : super(AppInitialState());
 
-  static AppCubit get(context) => BlocProvider.of(context);
+  List<Object?> params = [];
+
+  static AppCubit get(BuildContext context) => BlocProvider.of(context);
 
   void initSettings() {
-    if(CacheHelper.getData(key: "params") == null) {
-      params = ['en', 'C', 'kmh', 'mb', 'mm', 'km'];
-      CacheHelper.putData(key: "params", value: params);
+    final saved = CacheHelper.getData(key: 'params');
+    if (saved == null) {
+      params = List<Object?>.from(defaultSettings);
+      CacheHelper.putData(key: 'params', value: params);
       return;
     }
-    params = CacheHelper.getData(key: "params");
+    params = List<Object?>.from(saved as List);
   }
 
-  changeSettings({required int id, required String newValue, BuildContext? context}) {
+  void changeSettings({required int id, required String newValue, BuildContext? context}) {
+    // Capture the weather cubit before the async save, so no BuildContext is used after the gap.
+    final weatherCubit = (id == idLang && context != null) ? WeatherCubit.get(context) : null;
     params[id] = newValue;
-    CacheHelper.putData(key: "params", value: params).then((value) {
-      if(value) {
-        if(id == ID_LANG) {
-          WeatherCubit.get(context).getHomeData();
-        }
+    CacheHelper.putData(key: 'params', value: params).then((saved) {
+      if (saved) {
+        weatherCubit?.getHomeData();
         emit(AppChangeSettingsState());
       }
     });
   }
-
 }

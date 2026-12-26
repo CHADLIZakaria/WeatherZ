@@ -30,7 +30,7 @@ class SettingsScreen extends StatelessWidget {
                     body: Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.6),
+                        color: const Color(0xFFEEF0F3).withValues(alpha: 0.9),
                         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(15)),
                       ),
                       child: buildMeasuringUnit(
@@ -41,9 +41,9 @@ class SettingsScreen extends StatelessWidget {
                         ],
                         icon: Icons.language,
                         title: appLocalizations.language,
-                        currentValue: cubit.params[ID_LANG].toString(),
+                        currentValue: cubit.params[idLang].toString(),
                         onTap: (String value) {
-                          cubit.changeSettings(id: ID_LANG, newValue: value, context: context);
+                          cubit.changeSettings(id: idLang, newValue: value, context: context);
                         },
                         context: context
                       ),
@@ -55,8 +55,8 @@ class SettingsScreen extends StatelessWidget {
                     body: Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.6),
-                        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(5)),
+                        color: const Color(0xFFEEF0F3).withValues(alpha: 0.9),
+                        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(15)),
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.max,
@@ -69,10 +69,10 @@ class SettingsScreen extends StatelessWidget {
                             ],
                             icon: CupertinoIcons.thermometer_sun,
                             title: appLocalizations.temperature_unit,
-                            currentValue: cubit.params[ID_TEMP].toString(),
+                            currentValue: cubit.params[idTemp].toString(),
                             context: context,
                             onTap: (String value) {
-                              cubit.changeSettings(id: ID_TEMP, newValue: value);
+                              cubit.changeSettings(id: idTemp, newValue: value);
                             },
                           ),
                           const SizedBox(height: 10,),
@@ -84,10 +84,10 @@ class SettingsScreen extends StatelessWidget {
                             ],
                             icon: CupertinoIcons.wind,
                             title: appLocalizations.wind_speed_unit,
-                            currentValue: cubit.params[ID_WIND].toString(),
+                            currentValue: cubit.params[idWind].toString(),
                             context: context,
                             onTap: (String value) {
-                              cubit.changeSettings(id: ID_WIND, newValue: value);
+                              cubit.changeSettings(id: idWind, newValue: value);
                             },
                           ),
                           const SizedBox(height: 10,),
@@ -99,10 +99,10 @@ class SettingsScreen extends StatelessWidget {
                             ],
                             icon: CupertinoIcons.thermometer,
                             title: appLocalizations.pressure_unit,
-                            currentValue: cubit.params[ID_PRESSURE].toString(),
+                            currentValue: cubit.params[idPressure].toString(),
                             context: context,
                             onTap: (String value) {
-                              cubit.changeSettings(id: ID_PRESSURE, newValue: value);
+                              cubit.changeSettings(id: idPressure, newValue: value);
                             },
                           ),
                           const SizedBox(height: 10,),
@@ -114,10 +114,10 @@ class SettingsScreen extends StatelessWidget {
                             ],
                             icon: CupertinoIcons.umbrella,
                             title: appLocalizations.precipitation,
-                            currentValue: cubit.params[ID_PRECIPITATION].toString(),
+                            currentValue: cubit.params[idPrecipitation].toString(),
                             context: context,
                             onTap: (String value) {
-                              cubit.changeSettings(id: ID_PRECIPITATION, newValue: value);
+                              cubit.changeSettings(id: idPrecipitation, newValue: value);
                             },
                           ),
                           const SizedBox(height: 10,),
@@ -129,10 +129,10 @@ class SettingsScreen extends StatelessWidget {
                             ],
                             icon: CupertinoIcons.eye,
                             title: appLocalizations.visibility,
-                            currentValue: cubit.params[ID_VISION].toString(),
+                            currentValue: cubit.params[idVision].toString(),
                             context: context,
                             onTap: (String value) {
-                              cubit.changeSettings(id: ID_VISION, newValue: value);
+                              cubit.changeSettings(id: idVision, newValue: value);
                             },
                           ),
                         ],

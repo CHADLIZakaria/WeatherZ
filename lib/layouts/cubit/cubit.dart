@@ -14,8 +14,8 @@ class WeatherCubit extends Cubit<WeatherStates> {
   int currentPage = 0;
   ForecastModel? forecastModel;
   List<SearchModel>? searchModel;
-  List<SearchModel> myFavorites=[];
-  late SearchModel myLocation;
+  List<SearchModel> myFavorites = [];
+  SearchModel? myLocation;
 
   List<Widget> pages = [
     const HomeScreen(),
@@ -25,11 +25,11 @@ class WeatherCubit extends Cubit<WeatherStates> {
   ];
   int dailyPageViewIndex = 0;
 
-  WeatherCubit():super(WeatherInitialState()) {
+  WeatherCubit() : super(WeatherInitialState()) {
     getHomeData();
   }
 
-  static WeatherCubit get(context) => BlocProvider.of(context);
+  static WeatherCubit get(BuildContext context) => BlocProvider.of(context);
 
   void changeBottomNavigationBar(int index) {
     currentPage = index;
@@ -38,79 +38,85 @@ class WeatherCubit extends Cubit<WeatherStates> {
 
   void getHomeData() {
     emit(WeatherLoadingGetHomeDataState());
-    DioHelper.get(url: 'forecast.json', queryParams: {'q': CacheHelper.getData(key: 'location'), 'days': '14'}).then((value) {
+    DioHelper.get(
+      url: 'forecast.json',
+      queryParams: {'q': CacheHelper.getData(key: 'location'), 'days': '14', 'aqi': 'yes'},
+    ).then((value) {
       forecastModel = ForecastModel.fromJSON(value.data);
       emit(WeatherGetHomeDataSuccessState());
+    }).catchError((Object error) {
+      emit(WeatherRequestErrorState());
     });
   }
 
   void getSearch({required String keyword}) {
     emit(WeatherLoadingSearchDataSuccessState());
-    searchModel = [];
     DioHelper.get(url: 'search.json', queryParams: {'q': keyword}).then((value) {
-      value.data.forEach((element) {
-        searchModel?.add(SearchModel.fromJSON(element));
-      });
+      searchModel = (value.data as List)
+          .map((element) => SearchModel.fromJSON(element as Map<String, dynamic>))
+          .toList();
       emit(WeatherGetSearchDataSuccessState());
+    }).catchError((Object error) {
+      searchModel = [];
+      emit(WeatherRequestErrorState());
     });
   }
 
   void toggleFavorites({required SearchModel myFavorite}) {
-    if(myFavorites.contains(myFavorite)) {
+    if (myFavorites.contains(myFavorite)) {
       myFavorites.remove(myFavorite);
-    }
-    else {
+    } else {
       myFavorites.add(myFavorite);
     }
-    CacheHelper.putData(
-      key: 'favorites',
-      value: myFavorites.map((favorite) =>
-        "${favorite.lat},${favorite.lon}"
-      ).toList()
-    );
+    _saveFavorites();
     emit(WeatherToggleFavoriteLocationState());
   }
 
   void setMyLocation({required SearchModel newLocation}) {
-    //Add old location to favorite and Remove the new one from it
-    myFavorites.add(myLocation);
+    // The previous current location becomes a favorite (unless it already is one).
+    final previous = myLocation;
+    if (previous != null && !myFavorites.contains(previous)) {
+      myFavorites.add(previous);
+    }
     myFavorites.remove(newLocation);
     myLocation = newLocation;
 
-    CacheHelper.putData(key: "location", value: "${newLocation.lat},${newLocation.lon}").then((value) {
-      if(value) {
+    CacheHelper.putData(key: 'location', value: '${newLocation.lat},${newLocation.lon}').then((saved) {
+      if (saved) {
         getHomeData();
         emit(WeatherChangeCurrentLocationState());
       }
     });
-    CacheHelper.putData(
-        key: 'favorites',
-        value: myFavorites.map((favorite) =>
-        "${favorite.lat},${favorite.lon}"
-        ).toList()
-    );
+    _saveFavorites();
   }
 
-  void addMyLocation()  {
-    if(CacheHelper.getData(key: 'location') != null) {
-      String location = CacheHelper.getData(key: 'location');
-      DioHelper.get(url: 'search.json', queryParams: {'q': location}).then((value) {
-        value.data.forEach((element) {
-          myLocation = SearchModel.fromJSON(element);
-          emit(WeatherSetMyInitLocationState());
-        });
-      });
-    }
+  void addMyLocation() {
+    final location = CacheHelper.getData(key: 'location');
+    if (location == null) return;
+    DioHelper.get(url: 'search.json', queryParams: {'q': location}).then((value) {
+      final results = value.data as List;
+      if (results.isNotEmpty) {
+        myLocation = SearchModel.fromJSON(results.first as Map<String, dynamic>);
+        emit(WeatherSetMyInitLocationState());
+      }
+    }).catchError((Object error) {
+      emit(WeatherRequestErrorState());
+    });
   }
 
   void initMyFavorites() {
-    List<Object?> favorites = CacheHelper.getData(key: 'favorites') ?? [];
-    for (var favorite in favorites) {
+    final favorites = (CacheHelper.getData(key: 'favorites') as List?) ?? [];
+    for (final favorite in favorites) {
       DioHelper.get(url: 'search.json', queryParams: {'q': favorite}).then((value) {
-        value.data.forEach((element) {
-          myFavorites.add(SearchModel.fromJSON(element));
-          emit(WeatherSetMyFavoritesState());
-        });
+        for (final element in value.data as List) {
+          final model = SearchModel.fromJSON(element as Map<String, dynamic>);
+          if (!myFavorites.contains(model)) {
+            myFavorites.add(model);
+          }
+        }
+        emit(WeatherSetMyFavoritesState());
+      }).catchError((Object error) {
+        emit(WeatherRequestErrorState());
       });
     }
   }
@@ -118,5 +124,12 @@ class WeatherCubit extends Cubit<WeatherStates> {
   void changeDailyPageView(int index) {
     dailyPageViewIndex = index;
     emit(WeatherChangePageViewState());
+  }
+
+  void _saveFavorites() {
+    CacheHelper.putData(
+      key: 'favorites',
+      value: myFavorites.map((favorite) => '${favorite.lat},${favorite.lon}').toList(),
+    );
   }
 }

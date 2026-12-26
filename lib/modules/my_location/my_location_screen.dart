@@ -9,6 +9,17 @@ import '../../shared/constants/colors.dart';
 class MyLocationScreen extends StatelessWidget {
   const MyLocationScreen({super.key});
 
+  /// Shaded, rounded body so the card matches its header and the empty-favorites block.
+  static Widget _cardBody(Widget child) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(15)),
+          color: const Color(0xFFEEF0F3).withValues(alpha: 0.9),
+        ),
+        child: child,
+      );
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<WeatherCubit, WeatherStates>(
@@ -24,10 +35,14 @@ class MyLocationScreen extends StatelessWidget {
               children: [
                 defaultCard(
                   header: Text(appLocalizations.my_position),
-                  body: buildLocationComponent(
-                    model: cubit.myLocation,
-                    context: context,
-                    isLast: true,
+                  body: _cardBody(
+                    cubit.myLocation == null
+                        ? const SizedBox(height: 60, child: Center(child: CircularProgressIndicator()))
+                        : buildLocationComponent(
+                            model: cubit.myLocation!,
+                            context: context,
+                            isLast: true,
+                          ),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -53,9 +68,8 @@ class MyLocationScreen extends StatelessWidget {
                       ),
                     ),
                   )
-                      : SizedBox(
-                   // height: 300, // Set a fixed height or calculate dynamically
-                    child: ListView.separated(
+                      : _cardBody(
+                    ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (BuildContext context, int index) {
